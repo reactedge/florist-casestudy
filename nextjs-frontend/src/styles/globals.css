@@ -70,3 +70,5 @@ footer .wrap { flex-wrap: wrap; gap: 28px; }
   .label { font-size: 12px; margin-bottom: 12px; }
   main { padding-bottom: 54px; }
 }
+footer small { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+footer small a { text-decoration: underline; text-underline-offset: 3px; }

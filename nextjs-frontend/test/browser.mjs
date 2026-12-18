@@ -2,10 +2,12 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
+const storageKey = process.env.NEXT_PUBLIC_COOKIE_STORAGE_KEY?.trim() || "myflorist:analytics-consent";
 const baseURL = "http://127.0.0.1:3088";
 try {
   for (const width of [1440, 390, 768, 320]) {
     const page = await browser.newPage({ baseURL, viewport: { width, height: 900 }, javaScriptEnabled: width !== 768 });
+    await page.route("https://www.googletagmanager.com/**", route => route.fulfill({ contentType: "application/javascript", body: "" }));
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     page.on("console", event => {
@@ -24,13 +26,16 @@ try {
         const accept = width === 390;
         await banner.getByRole("button", { name: accept ? "Accept analytics" : "Reject analytics" }).click();
         await banner.waitFor({ state: "hidden" });
-        assert.equal(await page.evaluate(() => localStorage.getItem("myflorist:analytics-consent")), accept ? "accepted" : "rejected");
+        assert.equal(await page.evaluate(key => localStorage.getItem(key), storageKey), accept ? "accepted" : "rejected");
       }
       assert.equal(await banner.count(), 0);
       assert.equal(await page.locator("nav .megamenu").count(), 2);
       assert.equal(await page.locator("header nav a:visible").count(), 4);
       const labelSize = await page.locator("header nav .parent-label").first().evaluate(el => getComputedStyle(el).fontSize);
       assert.equal(labelSize, width <= 700 ? "14px" : "16px");
+      const attribution = page.locator("footer").getByRole("link", { name: "ReactEdge" });
+      assert.equal(await attribution.getAttribute("href"), "https://www.reactedge.net/");
+      assert.ok(await attribution.isVisible());
       assert.equal(await page.locator("footer nav a:visible").count(), 6);
       assert.equal(await page.locator("[data-usp-slide]").count(), 3);
       if (width !== 768) {

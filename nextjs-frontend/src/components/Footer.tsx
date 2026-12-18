@@ -7,7 +7,10 @@ export default function Footer() {
       <div className="wrap">
         <Logo />
         <MegaMenu footer />
-        <small>© {new Date().getFullYear()} Poppy &amp; Fern · Bristol, UK</small>
+        <small>
+          <span>© {new Date().getFullYear()} Poppy &amp; Fern · Bristol, UK</span>
+          <span>Powered by <a href="https://www.reactedge.net/">ReactEdge</a></span>
+        </small>
       </div>
     </footer>
   );

@@ -13,3 +13,10 @@ Once visitors accept or reject analytics, the banner disappears and the privacy 
 ## Link the GDPR skill from AGENTS.md
 
 Codex discovers the [GDPR skill](.agents/skills/GDPR/SKILL.md), but `AGENTS.md` does not say when to use it. Add it alongside the ReactEdge skill so future cookie consent and privacy settings work includes checks for acceptance, rejection, persistence and withdrawal.
+
+
+## ReactEdge widget support for changing consent
+
+The withdrawal request above belongs in `@reactedge/cookie-consent`. Version 1.2.0 exposes only `gtmId` and `storageKey`. It has no public control or API to reopen the banner. Add a keyboard-accessible settings control to the package so it handles consent storage, updates across tabs and stopping active analytics when consent is withdrawn. This keeps consuming sites independent of the widget’s storage format and internal events.
+
+Once published, use the package control in the shared footer, update the privacy notice and extend the browser checks to cover changing both choices and stopping mocked analytics after withdrawal.

@@ -25,6 +25,10 @@ Visit http://localhost:3000. Without a Turnstile site key, the form posts to the
 
 Both projects have their own PM2 configurations and ignored .env files. For a fresh checkout use [the frontend template](nextjs-frontend/.env.example) and [the contact template](contact-api/.env.sample). Follow the [API setup](contact-api/README.md) to enable email delivery, then run `npm start` in contact-api. Set the public site key and contact endpoint before running `pnpm build` and `pnpm start` in nextjs-frontend. The protected form needs JavaScript. Keep the Brevo key and Turnstile secret in the API only.
 
+## Analytics preferences
+
+Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after consent. Leave it empty to disable analytics. The optional `NEXT_PUBLIC_COOKIE_STORAGE_KEY` defaults to `myflorist:analytics-consent`. Changing it prompts returning visitors to choose again. To choose again, clear the site’s data in your browser.
+
 ## Search and sharing
 
 Set `SITE_URL=https://florist.reactedge.net` in `nextjs-frontend/.env` before building on the production server. For local-only URLs, use `http://localhost:3000`. Rebuild after changing it. The canonical links, Open Graph URLs, `/robots.txt` and `/sitemap.xml` all use this origin. Bouquet enquiry links share the canonical `/contact` URL.
@@ -33,7 +37,7 @@ Set `SITE_URL=https://florist.reactedge.net` in `nextjs-frontend/.env` before bu
 
 In contact-api run `npm run typecheck` and `npm test`. In nextjs-frontend run `pnpm lint`, `pnpm run typecheck`, `pnpm build` and `node --test test/widget-ssr.test.mjs`.
 
-For browser checks install Chromium with `pnpm exec playwright install chromium` or set CHROME to an installed executable. Run the frontend on port 3088 with `PORT=3088 pnpm start`, then run `node --env-file=.env test/seo.mjs` and `node test/browser.mjs`. The SEO check uses the same SITE_URL as the build. For the responsive checks, build with an empty NEXT_PUBLIC_CLOUDFLARE_KEY to avoid loading the external challenge. Set TEST_INBOX=1 only when connected to a disposable local inbox. To check the protected form separately, run `NEXT_PUBLIC_CLOUDFLARE_KEY=local-mock PORT=3088 pnpm dev` and `node test/contact-api.mjs` in separate terminals. The latter intercepts verification and email submission.
+For browser checks install Chromium with `pnpm exec playwright install chromium` or set CHROME to an installed executable. Run the frontend on port 3088 with `PORT=3088 pnpm start`, then run `node --env-file=.env test/seo.mjs` and `node --env-file=.env test/browser.mjs`, then `node --env-file=.env test/consent.mjs`. The SEO check uses the same SITE_URL as the build. For the responsive checks, build with an empty NEXT_PUBLIC_CLOUDFLARE_KEY to avoid loading the external challenge. Set TEST_INBOX=1 only when connected to a disposable local inbox. To check the protected form separately, run `NEXT_PUBLIC_CLOUDFLARE_KEY=local-mock PORT=3088 pnpm dev` and `node test/contact-api.mjs` in separate terminals. The latter intercepts verification and email submission.
 
 ## Content and assets
 
