@@ -103,7 +103,7 @@ jobs:
               echo "Verified $1 on port $frontend_port"
             }
             check_page / 'id="faqs"'
-            check_page /privacy 'Privacy notice'
+            check_page /privacy '<title>Privacy Notice | Poppy &amp; Fern</title>'
             check_page /contact 'data-contact-form="true"'
             pm2 save
           EOF
