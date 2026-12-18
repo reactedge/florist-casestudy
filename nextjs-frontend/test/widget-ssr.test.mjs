@@ -35,4 +35,15 @@ for (const route of ["index", "privacy"]) {
       assert.equal(html.split(answer).length, 2);
     }
   });
+  if (route === "index") test("ReactEdge banner offer is rendered with its package assets", () => {
+    const { slides } = contract("banner/home").data;
+    const [first] = slides;
+    assert.ok(html.includes('class="reactedge-banner"'));
+    assert.ok(html.includes(first.jsx.description));
+    assert.ok(html.includes(`href="${first.jsx.action.href}"`));
+    assert.ok(html.includes(`src="${first.image.src}"`));
+    assert.ok(html.includes('href="/assets/banner/florist/banner.offer.css"'));
+    assert.equal(html.split(first.jsx.description).length, 2);
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  });
 }
