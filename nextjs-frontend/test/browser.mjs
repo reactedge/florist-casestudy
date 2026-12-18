@@ -18,6 +18,15 @@ try {
       await page.screenshot({path: `/tmp/flowers-${width}-${path.slice(1)}.png`,fullPage:true});
       assert.equal(await page.locator("h1").count(), 1);
       assert.equal(await page.evaluate(() => document.body.scrollWidth),width);
+      const banner = page.getByRole("complementary", { name: "Your privacy matters" });
+      if (path === "/" && width !== 768) {
+        await banner.waitFor();
+        const accept = width === 390;
+        await banner.getByRole("button", { name: accept ? "Accept analytics" : "Reject analytics" }).click();
+        await banner.waitFor({ state: "hidden" });
+        assert.equal(await page.evaluate(() => localStorage.getItem("myflorist:analytics-consent")), accept ? "accepted" : "rejected");
+      }
+      assert.equal(await banner.count(), 0);
       assert.equal(await page.locator("nav .megamenu").count(), 2);
       assert.equal(await page.locator("header nav a:visible").count(), 4);
       const labelSize = await page.locator("header nav .parent-label").first().evaluate(el => getComputedStyle(el).fontSize);

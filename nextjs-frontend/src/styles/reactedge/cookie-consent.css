@@ -1,0 +1,16 @@
+@import "@reactedge/cookie-consent/styles.css";
+
+.cookie-consent {
+  --brand-blue: var(--ink);
+  --brand-blue-light: var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--line);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+}
+
+.cookie-consent button { border-radius: 100px; }
+.cookie-consent-reject { background: var(--cream); }
+.cookie-consent-accept { color: var(--cream); }
+.cookie-consent button:hover { background: var(--butter); color: var(--ink); }
