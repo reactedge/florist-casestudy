@@ -25,6 +25,12 @@ Visit http://localhost:3000. Without a Turnstile site key, the form posts to the
 
 Both projects have their own PM2 configurations and ignored .env files. For a fresh checkout use [the frontend template](nextjs-frontend/.env.example) and [the contact template](contact-api/.env.sample). Follow the [API setup](contact-api/README.md) to enable email delivery, then run `npm start` in contact-api. Set the public site key and contact endpoint before running `pnpm build` and `pnpm start` in nextjs-frontend. The protected form needs JavaScript. Keep the Brevo key and Turnstile secret in the API only.
 
+## Local delivery map
+
+Set `NEXT_PUBLIC_GOOGLE_API_KEY` with Maps JavaScript API access and rebuild to enable the homepage map. Without a key the postcode list and contact link remain available. The card loads `/delivery-map` on first use in a separate frame because RegionMap and Google Reviews each initialise Google Maps.
+
+The outline in `nextjs-frontend/src/app/reactedge/contracts/regionmap/default.json` is an approximate guide to the listed Bristol neighbourhoods. Confirm the polygon with the florist before treating it as a delivery boundary. To test with mocked Google responses, run `NEXT_PUBLIC_GOOGLE_API_KEY=test-key pnpm run build` in the frontend, start on port 3088 and run `node test/delivery.mjs`. Rebuild with your normal environment afterwards.
+
 ## Analytics preferences
 
 Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after consent. Leave it empty to disable analytics. The optional `NEXT_PUBLIC_COOKIE_STORAGE_KEY` defaults to `myflorist:analytics-consent`. Changing it prompts returning visitors to choose again. To choose again, clear the site’s data in your browser.

@@ -1,0 +1,7 @@
+.map {
+  position: absolute;
+  inset: 0;
+  color: #193e30;
+  font: clamp(12px, 5.2vw, 15px)/1.2 system-ui, sans-serif;
+  text-align: center;
+}

@@ -1,0 +1,21 @@
+{
+  "data": {
+    "title": "Approximate delivery area",
+    "center": { "lat": 51.474, "lng": -2.596 },
+    "zoom": 12,
+    "region": [
+      { "lat": 51.452, "lng": -2.633 },
+      { "lat": 51.466, "lng": -2.632 },
+      { "lat": 51.480, "lng": -2.613 },
+      { "lat": 51.486, "lng": -2.599 },
+      { "lat": 51.502, "lng": -2.591 },
+      { "lat": 51.501, "lng": -2.566 },
+      { "lat": 51.480, "lng": -2.570 },
+      { "lat": 51.467, "lng": -2.584 },
+      { "lat": 51.456, "lng": -2.566 },
+      { "lat": 51.446, "lng": -2.581 },
+      { "lat": 51.445, "lng": -2.617 }
+    ]
+  },
+  "integration": { "requires": ["googleMaps"] }
+}

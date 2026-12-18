@@ -187,6 +187,9 @@ importers:
       '@reactedge/megamenu':
         specifier: 1.0.6
         version: 1.0.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@reactedge/regionmap':
+        specifier: 0.3.4
+        version: 0.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/usp':
         specifier: 2.1.10
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -738,6 +741,12 @@ packages:
 
   '@reactedge/megamenu@1.0.6':
     resolution: {integrity: sha512-Bd6DoB9Aa9si5Fk0Z6fGiKHyuXeob23AOfv3b55lm3vxSx+Mj6VCa55gLPTkmGZJcSwnBGvw8z4YDAoO7wpyig==}
+    peerDependencies:
+      react: ^19.2.0
+      react-dom: ^19.2.0
+
+  '@reactedge/regionmap@0.3.4':
+    resolution: {integrity: sha512-xZOzSw31iugybHaGjCwF5xBtOA8oyDNoP95+I+PJ7MUZiXEJrcUN/b+dipmnb1WYKUKbijwQsZ7feLppKrQaVg==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -2705,6 +2714,11 @@ snapshots:
       react: 19.3.1
 
   '@reactedge/megamenu@1.0.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  '@reactedge/regionmap@0.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
