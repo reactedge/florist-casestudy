@@ -89,9 +89,19 @@ jobs:
 
             pnpm install --frozen-lockfile
             pnpm run build
-            PORT=$(node --env-file-if-exists=.env -p 'process.env.PORT || 3000')
-            export PORT
+            frontend_port=$(node -p "require('./ecosystem.config.cjs').apps[0].env.PORT")
             pm2 startOrRestart ecosystem.config.cjs --only poppy-and-fern --update-env
-            curl -fsS --retry 8 --retry-connrefused --retry-delay 2 "http://127.0.0.1:$PORT/contact" -o /dev/null
+            check_page() {
+              local html
+              html=$(curl -fsS --retry 8 --retry-connrefused --retry-delay 2 "http://127.0.0.1:$frontend_port$1")
+              if [[ "$html" != *"Poppy &amp; Fern"* || "$html" != *"$2"* ]]; then
+                echo "Unexpected page at $1" >&2
+                return 1
+              fi
+              echo "Verified $1 on port $frontend_port"
+            }
+            check_page / 'id="faqs"'
+            check_page /privacy 'Privacy notice'
+            check_page /contact 'data-contact-form="true"'
             pm2 save
           EOF
