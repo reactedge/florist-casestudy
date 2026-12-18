@@ -1,0 +1,72 @@
+name: Deploy Poppy and Fern Contact API
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: reactedge
+
+    env:
+      SSH_HOST: ${{ secrets.WIDGET_SSH_HOST }}
+      SSH_USER: ${{ secrets.WIDGET_SSH_USER }}
+      API_DIR: /var/www/flrist-casestudy/contact-api
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate Contact API
+        working-directory: contact-api
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.WIDGET_SSH_KEY }}
+        run: |
+          : "${SSH_HOST:?WIDGET_SSH_HOST is required}"
+          : "${SSH_USER:?WIDGET_SSH_USER is required}"
+          : "${SSH_KEY:?WIDGET_SSH_KEY is required}"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Sync Contact API
+        shell: bash
+        run: |
+          ssh "$SSH_USER@$SSH_HOST" "mkdir -p '$API_DIR'"
+          rsync -avz --no-owner --no-group \
+            --exclude '/.git' \
+            --exclude '/.env*' \
+            --exclude '/node_modules/' \
+            contact-api/ "$SSH_USER@$SSH_HOST:$API_DIR/"
+
+      - name: Install dependencies and restart Contact API
+        run: |
+          ssh -T "$SSH_USER@$SSH_HOST" "bash -s -- '$API_DIR'" << 'REMOTE'
+            set -eu
+            cd "$1"
+            npm ci --include=dev
+            api_port=$(node --env-file-if-exists=.env -p 'process.env.PORT || 8001')
+            prefix=$(node --env-file-if-exists=.env -p 'process.env.SERVICE_PREFIX ?? "/service"')
+            node --import tsx --input-type=module -e 'import { config } from "./src/config.ts";
+              import { TurnstileVerifier } from "./src/model/contact/turnstile.ts";
+              import { createEnquirySender } from "./src/model/contact/mail.ts";
+              new TurnstileVerifier(config.turnstile); createEnquirySender(config.mail);'
+            pm2 startOrRestart ecosystem.config.cjs --only poppy-and-fern-contact
+            curl -fsS --retry 8 --retry-connrefused --retry-delay 2 "http://127.0.0.1:$api_port$prefix/status"
+            pm2 save
+          REMOTE

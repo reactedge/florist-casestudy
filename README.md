@@ -42,6 +42,7 @@ Run **Publish Poppy and Fern** from the Actions tab or push a version tag matchi
 - `WIDGET_SSH_HOST` holds the deployment hostname.
 - `WIDGET_SSH_USER` identifies the PM2 account.
 - `WIDGET_SSH_KEY` holds its SSH private key.
-- `WIDGET_SSH_KNOWN_HOSTS` holds the verified OpenSSH host key entry for the same hostname.
+
+As in Art Mosaic, each runner uses `ssh-keyscan` to populate its SSH known_hosts file. This trusts the host key presented at deployment time. ReactEdge widgets ship with the frontend through pnpm.
 
 Provision Node.js 22.22+, npm, pnpm 12.16.1, rsync, curl and PM2 on the host. The SSH account needs write access to `/var/www/flrist-casestudy`. Before first deployment, create `nextjs-frontend/.env` and `contact-api/.env` there using the templates above. Set the production origins, Turnstile keys, Brevo credentials, sender and recipient. Choose free ports and match the frontend API URL to the API port and service prefix. Configure the reverse proxy to point to the frontend. The workflow preserves both environment files and checks the API status and Contact page before saving the PM2 process list.
