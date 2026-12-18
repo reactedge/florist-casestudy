@@ -27,17 +27,9 @@ Both projects have their own PM2 configurations and ignored .env files. For a fr
 
 ## Local delivery map
 
-Set `NEXT_PUBLIC_GOOGLE_API_KEY` with Maps JavaScript API access and rebuild to enable the homepage map. Without a key the postcode list and contact link remain available. The card loads `/delivery-map` on first use in a separate frame because RegionMap and Google Reviews each initialise Google Maps.
+Set `NEXT_PUBLIC_GOOGLE_API_KEY` with Maps JavaScript API access and rebuild to enable the homepage map. Without a key the postcode list and contact link remain available. The card loads RegionMap directly on the first flip and keeps it mounted when visitors switch back to the list.
 
 The outline in `nextjs-frontend/src/app/reactedge/contracts/regionmap/default.json` is an approximate guide to the listed Bristol neighbourhoods. Confirm the polygon with the florist before treating it as a delivery boundary. To test with mocked Google responses, run `NEXT_PUBLIC_GOOGLE_API_KEY=test-key pnpm run build` in the frontend, start on port 3088 and run `node test/delivery.mjs`. Rebuild with your normal environment afterwards.
-
-## Google reviews
-
-Google reviews are disabled by default. Set `NEXT_PUBLIC_GOOGLE_REVIEWS_ENABLED=true` and `NEXT_PUBLIC_GOOGLE_API_KEY`, then rebuild to enable the interactive Google reviews preview on Home and Contact. Visitors can [find a Place ID](https://developers.google.com/maps/documentation/places/web-service/place-id) and submit it to see the business name and reviews. Each submission loads a fresh widget in a separate frame. The site keeps the ID in memory only. Google receives the ID on submission.
-
-Use a browser key restricted to your website with access to the Maps JavaScript API and the widget’s [legacy PlacesService](https://developers.google.com/maps/documentation/javascript/reference/places-service). The widget does not expose errors. If no result arrives within eight seconds the preview suggests checking the ID or retrying. Without a browser key, `NEXT_PUBLIC_GOOGLE_PLACE_ID` optionally provides a direct reviews link instead.
-
-To check the carousel without contacting Google, build with `NEXT_PUBLIC_GOOGLE_REVIEWS_ENABLED=true NEXT_PUBLIC_GOOGLE_PLACE_ID= NEXT_PUBLIC_GOOGLE_API_KEY=test-key pnpm run build`, start on port 3088 and run `node test/reviews.mjs` from the frontend. Rebuild with your normal environment afterwards.
 
 ## Analytics preferences
 

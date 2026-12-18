@@ -16,52 +16,66 @@ try {
     page.on("console", event => {
       if (/hydration|did not match|already presented/i.test(event.text())) errors.push(event.text());
     });
-    await page.route("https://maps.googleapis.com/**", route => route.fulfill({
+    await page.route("https://challenges.cloudflare.com/**", route => route.fulfill({
       contentType: "application/javascript",
-      body: `
-        window.google = { maps: {
-          places: {
-            PlacesServiceStatus: {OK: "OK"},
-            PlacesService: class {
-              getDetails(_, done) { done({name: "Test", rating: 5, reviews: []}, "OK"); }
-            }
-          },
-          Map: class {
-            constructor(element) { element.style.background = "#cee2cd"; }
-            setOptions() {}
-            setCenter() {}
-            setZoom() {}
-          },
-          Polygon: class {
-            setMap() {}
-            setOptions() {}
-            setPath(points) { document.body.dataset.vertices = points.length; }
-          }
-        }};
-        window[new URL(document.currentScript.src).searchParams.get("callback")]();
-      `,
+      body: "window.turnstile = {render: () => 1, remove() {}, reset() {}}",
     }));
+    let loads = 0;
+    await page.route("https://maps.googleapis.com/**", route => {
+      loads++;
+      return route.fulfill({
+        contentType: "application/javascript",
+        body: `
+          window.google = { maps: {
+            Map: class {
+              constructor(element) { element.style.background = "#cee2cd"; }
+              setOptions() {}
+              setCenter() {}
+              setZoom() {}
+            },
+            Polygon: class {
+              setMap() {}
+              setOptions() {}
+              setPath(points) { document.body.dataset.vertices = points.length; }
+            }
+          }};
+          window[new URL(document.currentScript.src).searchParams.get("callback")]();
+        `,
+      });
+    });
     await page.goto("http://127.0.0.1:3088/", { waitUntil: "networkidle" });
     const card = page.locator(".delivery");
-    const button = card.locator("button");
+    const button = card.locator(".delivery-actions button");
     assert.equal(await card.getByRole("listitem").count(), 4);
-    assert.equal(await card.locator("iframe").count(), 0);
+    assert.equal(loads, 0);
     assert.equal(await card.locator("a").getAttribute("href"), "/contact");
     if (width === 390) {
       assert.equal(await button.isVisible(), false);
     } else {
       const height = (await card.boundingBox()).height;
       await button.press("Enter");
-      const map = card.frameLocator("iframe");
-      await map.locator("body[data-vertices]").waitFor({ state: "attached" });
+      const map = card.locator(".delivery-map");
+      await page.locator("body[data-vertices]").waitFor({ state: "attached" });
       assert.equal(await map.getByRole("heading").count(), 1);
       assert.equal(await card.locator(".delivery-list").evaluate(el => el.inert), true);
       assert.equal((await card.boundingBox()).height, height);
       const canvas = map.locator('[data-widget="regionmap"] > div[style]');
-      assert.ok(await canvas.evaluate(el => el.getBoundingClientRect().bottom <= window.innerHeight));
+      assert.ok(await canvas.evaluate(el => el.offsetTop + el.offsetHeight <= el.offsetParent.clientHeight));
+      assert.equal(await card.locator("iframe").count(), 0);
       await button.press("Space");
       assert.equal(await card.getByRole("listitem").count(), 4);
-      assert.equal(await card.locator(".delivery-map").evaluate(el => el.inert), true);
+      assert.equal(await map.evaluate(el => el.inert), true);
+      await button.press("Enter");
+      await canvas.waitFor();
+      if (width === 1440) {
+        await card.getByRole("link").click();
+        await page.waitForURL("**/contact");
+        await page.locator("header a.logo").click();
+        await page.waitForURL("http://127.0.0.1:3088/");
+        if (await button.getAttribute("aria-expanded") === "false") await button.press("Enter");
+        await canvas.waitFor();
+      }
+      assert.equal(loads, 1);
     }
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
     assert.deepEqual(errors, []);

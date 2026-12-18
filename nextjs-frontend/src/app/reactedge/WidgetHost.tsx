@@ -3,7 +3,7 @@
 import { useRef, useState, type ReactNode } from "react";
 
 type WidgetHostProps<Options extends object> = {
-  widget: (props: Options & { container: HTMLDivElement }) => void;
+  widget: (props: Options & { container: HTMLDivElement }) => void | HTMLDivElement;
   options: Options;
   readySelector: string;
   onReady?: (element: Element) => void;
@@ -15,22 +15,24 @@ type WidgetHostProps<Options extends object> = {
 export default function WidgetHost<Options extends object>({
   widget, options, readySelector, onReady, children,
 }: WidgetHostProps<Options>) {
-  const mounted = useRef<HTMLDivElement | null>(null);
+  const mounted = useRef<{ container: HTMLDivElement; host: HTMLDivElement } | null>(null);
   const [ready, setReady] = useState(false);
 
   function attach(container: HTMLDivElement | null) {
     if (!container || ready) return;
-    if (mounted.current !== container) {
-      mounted.current = container;
+    if (mounted.current?.container !== container) {
       try {
-        widget({ ...options, container });
+        // A widget can return an existing host when it survives route changes.
+        const host = widget({ ...options, container }) ?? container;
+        mounted.current = { container, host };
       } catch (error) {
         console.error("Failed to mount ReactEdge widget", error);
         return;
       }
     }
 
-    const root = container.shadowRoot ?? container;
+    const { host } = mounted.current;
+    const root = host.shadowRoot ?? host;
     const observer = new MutationObserver(checkReady);
     function checkReady() {
       const element = root.querySelector(readySelector);

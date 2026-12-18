@@ -7,6 +7,19 @@ import WidgetHost from "../WidgetHost";
 import contract from "../contracts/regionmap/default.json";
 import { mapRuntime } from "../runtime";
 
+// RegionMap owns the Google loader and cannot initialise twice in one document.
+let mapHost: HTMLDivElement | undefined;
+
+function mountMap({ container }: { container: HTMLDivElement }) {
+  const host = mapHost ?? document.createElement("div");
+  container.append(host);
+  if (!mapHost) {
+    Widget({ container: host, contract, runtime: mapRuntime });
+    mapHost = host;
+  }
+  return host;
+}
+
 function MapPreview() {
   const [unavailable, setUnavailable] = useState(!mapRuntime);
   useEffect(() => {
@@ -26,7 +39,7 @@ export default function RegionMap() {
   if (!mapRuntime) return <MapPreview />;
 
   return (
-    <WidgetHost widget={Widget} options={{ contract, runtime: mapRuntime }} readySelector='[data-widget="regionmap"] > div[style]'>
+    <WidgetHost widget={mountMap} options={{}} readySelector='[data-widget="regionmap"] > div[style]'>
       <MapPreview />
     </WidgetHost>
   );

@@ -1,9 +1,12 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight, List, Map } from "lucide-react";
 import { CardContent } from "@/components/Cards";
+
+const RegionMap = dynamic(() => import("@/app/reactedge/widgets/RegionMap"));
 
 export default function Delivery({ children, mapEnabled }: { children: ReactNode; mapEnabled: boolean }) {
   const [view, setView] = useState<"initial" | "map" | "list">("initial");
@@ -16,7 +19,7 @@ export default function Delivery({ children, mapEnabled }: { children: ReactNode
           <div className="delivery-list" inert={showingMap}>{children}</div>
           {mapEnabled && (
             <div className="delivery-map" id="delivery-map" inert={!showingMap}>
-              {view !== "initial" && <iframe src="/delivery-map" title="Approximate Bristol delivery area" />}
+              {view !== "initial" && <RegionMap />}
             </div>
           )}
         </div>

@@ -1,4 +1,3 @@
-import GoogleReviews from "./reactedge/widgets/GoogleReviews";
 import { pageMetadata } from "@/lib/page-metadata";
 import Banner from "./reactedge/widgets/Banner";
 import Story from "./Home/Story";
@@ -17,7 +16,6 @@ export default function Home() {
     <>
       <Banner />
       <Story />
-      <GoogleReviews />
       <Information />
     </>
   );

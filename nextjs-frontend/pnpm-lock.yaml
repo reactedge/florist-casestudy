@@ -184,9 +184,6 @@ importers:
       '@reactedge/cookie-consent':
         specifier: 1.2.0
         version: 1.2.0(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)
-      '@reactedge/googlereviews':
-        specifier: 0.0.3
-        version: 0.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/megamenu':
         specifier: 1.0.6
         version: 1.0.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -741,12 +738,6 @@ packages:
     peerDependencies:
       '@next/third-parties': ^16.4.6
       react: ^19.0.0
-
-  '@reactedge/googlereviews@0.0.3':
-    resolution: {integrity: sha512-F8brGBzs9jdl36iGFS7wgfE/9Qr7wD0jkPwUsXdmK6MQdRARxxrQrpkgx5Js1dkYVdXdt1apwWJ8mjiPE09RaA==}
-    peerDependencies:
-      react: ^19.2.0
-      react-dom: ^19.2.0
 
   '@reactedge/megamenu@1.0.6':
     resolution: {integrity: sha512-Bd6DoB9Aa9si5Fk0Z6fGiKHyuXeob23AOfv3b55lm3vxSx+Mj6VCa55gLPTkmGZJcSwnBGvw8z4YDAoO7wpyig==}
@@ -2721,11 +2712,6 @@ snapshots:
     dependencies:
       '@next/third-parties': 16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       react: 19.3.1
-
-  '@reactedge/googlereviews@0.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@reactedge/megamenu@1.0.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
