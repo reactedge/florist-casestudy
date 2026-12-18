@@ -9,6 +9,12 @@ const { slides } = contract("usp/default").data;
 
 for (const route of ["index", "privacy"]) {
   const html = read(`.next/server/app/${route}.html`).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  test(`${route} credits ReactEdge once in the footer`, () => {
+    const footer = html.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer);
+    assert.equal(footer.split("Powered by ").length, 2);
+    assert.ok(footer.includes('Powered by <a href="https://www.reactedge.net/">ReactEdge</a>'));
+  });
   test(`${route} renders the USPs and menu targets before hydration`, () => {
     const header = html.match(/<header>[\s\S]*?<\/header>/)?.[0];
     assert.ok(header);

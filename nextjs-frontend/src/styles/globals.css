@@ -70,3 +70,9 @@ footer .wrap { flex-wrap: wrap; gap: 28px; }
   .label { font-size: 12px; margin-bottom: 12px; }
   main { padding-bottom: 54px; }
 }
+footer small { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+footer small button { border: 0; padding: 2px 0; background: transparent; }
+footer small :is(a, button) { text-decoration: underline; text-underline-offset: 3px; }
+@media (scripting: none) {
+  footer small button { display: none; }
+}
