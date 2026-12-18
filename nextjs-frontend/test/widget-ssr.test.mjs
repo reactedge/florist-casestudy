@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const contract = name => JSON.parse(read("src/app/reactedge/contracts/" + name + ".json"));
+const { main, footerExtras } = contract("megamenu/data");
+const { slides } = contract("usp/default").data;
+
+for (const route of ["index", "privacy"]) {
+  const html = read(`.next/server/app/${route}.html`).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  test(`${route} renders the USPs and menu targets before hydration`, () => {
+    for (const { text } of slides) assert.equal(html.split(text).length, 2);
+    const menus = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/g);
+    assert.equal(menus.length, 2);
+    for (const [index, items] of [main, [...main, ...footerExtras]].entries()) {
+      assert.equal(new Set(items.map(item => item.id)).size, items.length);
+      const links = Array.from(menus[index].matchAll(/<a [^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/g));
+      assert.deepEqual(links.map(([, url, label]) => [url, label.replace(/<[^>]*>/g, "")]), items.map(item => [item.url, item.label]));
+    }
+  });
+  if (route === "index") test("Five FAQ answers are available without scripts", () => {
+    const questions = contract("categoryfaq/home");
+    assert.equal(questions.length, 5);
+    for (const { question, answer } of questions) {
+      assert.equal(html.split(question).length, 2);
+      assert.equal(html.split(answer).length, 2);
+    }
+  });
+}

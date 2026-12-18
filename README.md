@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Poppy & Fern
 
-## Getting Started
+A Bristol florist concept with a Next.js frontend and the Art Mosaic contact service. The brand, offers, prices and delivery areas are illustrative. Project instructions and skills live at the repository root. Installed Next.js guides are under `nextjs-frontend/node_modules/next/dist/docs/`.
 
-First, run the development server:
+## Local preview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Use Node.js 22.22 and pnpm 12.16.1. Start the inbox and frontend in separate terminals from the repository root.
+
+```sh
+cd contact-api
+npm ci
+npm run inbox
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```sh
+cd nextjs-frontend
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Visit http://localhost:3000. Without a Turnstile site key, the form posts to the local inbox through the /enquiries rewrite. ReactEdge ContactUs displays a disabled preview without JavaScript and requires JavaScript to submit. Submissions are stored under contact-api/inbox. Keep this mode for local development.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+Both projects have their own PM2 configurations and ignored .env files. For a fresh checkout use [the frontend template](nextjs-frontend/.env.example) and [the contact template](contact-api/.env.sample). Follow the [API setup](contact-api/README.md) to enable email delivery, then run `npm start` in contact-api. Set the public site key and contact endpoint before running `pnpm build` and `pnpm start` in nextjs-frontend. The protected form needs JavaScript. Keep the Brevo key and Turnstile secret in the API only.
 
-To learn more about Next.js, take a look at the following resources:
+## Checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+In contact-api run `npm run typecheck` and `npm test`. In nextjs-frontend run `pnpm lint`, `pnpm run typecheck`, `pnpm build` and `node --test test/widget-ssr.test.mjs`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+For browser checks install Chromium with `pnpm exec playwright install chromium` or set CHROME to an installed executable. Run the frontend on port 3088 with `PORT=3088 pnpm start`, then run `node test/browser.mjs`. Set TEST_INBOX=1 only when connected to a disposable local inbox. To check the protected form separately, run `NEXT_PUBLIC_CLOUDFLARE_KEY=local-mock PORT=3088 pnpm dev` and `node test/contact-api.mjs` in separate terminals. The latter intercepts verification and email submission.
 
-## Deploy on Vercel
+## Content and assets
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Offers and FAQs are in src/data. The ReactEdge FAQ renders native disclosure elements on the server. Photos are local WebP versions of Pexels images [931168](https://www.pexels.com/photo/931168/), [931176](https://www.pexels.com/photo/931176/), [931179](https://www.pexels.com/photo/931179/) and [5409710](https://www.pexels.com/photo/5409710/).
+
+## GitHub Actions
+
+Run **Publish Poppy and Fern** from the Actions tab or push a version tag matching `v*`. The workflow tests both services, then deploys to the `reactedge` environment. Configure these environment or repository secrets.
+
+- `WIDGET_SSH_HOST` holds the deployment hostname.
+- `WIDGET_SSH_USER` identifies the PM2 account.
+- `WIDGET_SSH_KEY` holds its SSH private key.
+- `WIDGET_SSH_KNOWN_HOSTS` holds the verified OpenSSH host key entry for the same hostname.
+
+Provision Node.js 22.22+, npm, pnpm 12.16.1, rsync, curl and PM2 on the host. The SSH account needs write access to `/var/www/flrist-casestudy`. Before first deployment, create `nextjs-frontend/.env` and `contact-api/.env` there using the templates above. Set the production origins, Turnstile keys, Brevo credentials, sender and recipient. Choose free ports and match the frontend API URL to the API port and service prefix. Configure the reverse proxy to point to the frontend. The workflow preserves both environment files and checks the API status and Contact page before saving the PM2 process list.

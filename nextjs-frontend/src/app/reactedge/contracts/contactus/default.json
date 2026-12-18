@@ -1,0 +1,20 @@
+{
+  "data": {
+    "title": "",
+    "intro": "",
+    "endpoint": "/enquiries",
+    "categories": [
+      { "value": "general", "label": "General enquiry" },
+      { "value": "bouquet", "label": "Order a bouquet" },
+      { "value": "delivery", "label": "Delivery or collection" },
+      { "value": "availability", "label": "Flower availability" },
+      { "value": "privacy", "label": "Privacy request" }
+    ],
+    "fields": [
+      { "name": "name", "label": "Your name", "required": true },
+      { "name": "email", "label": "Email address", "type": "email", "required": true },
+      { "name": "message", "label": "How can we help?", "type": "textarea", "required": true }
+    ]
+  },
+  "integration": { "requires": ["cloudflare"] }
+}

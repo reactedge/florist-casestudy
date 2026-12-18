@@ -1,0 +1,31 @@
+import Link from "next/link";
+import { HeroCard } from "@/components/Cards";
+import "@/styles/privacy.css";
+
+export const metadata = {
+  title: "Privacy notice",
+  description: "How Poppy & Fern handles your contact details and flower enquiries.",
+};
+
+export default function Privacy() {
+  return (
+    <article className="privacy">
+      <HeroCard><h1>Privacy <em>notice</em></h1></HeroCard>
+      <div>
+        <p>Poppy &amp; Fern is an independent florist in Bishopston, Bristol. We look after the information you send through this site.</p>
+        <h2>Enquiries</h2>
+        <p>We collect your name, email address and message to answer your questions and prepare orders at your request.
+          A postcode is enough to check delivery. Please leave out payment details and other people’s personal information.</p>
+        <h2>Storage and sharing</h2>
+        <p>We keep enquiries in our private inbox while we handle your request and any follow-up.
+          For email delivery, Cloudflare Turnstile checks for automated submissions and Brevo sends your enquiry to our studio.
+          Our hosting provider may process this information to run the service. We don’t sell your details or add you to marketing lists.</p>
+        <h2>Cookies and analytics</h2>
+        <p>This site uses no advertising or analytics cookies. We serve the photos and typefaces directly from our website.</p>
+        <h2>Your information</h2>
+        <p>To ask for a copy, correction or deletion of your details, <Link href="/contact">contact the studio</Link> using the email
+          address from your original enquiry.</p>
+      </div>
+    </article>
+  );
+}

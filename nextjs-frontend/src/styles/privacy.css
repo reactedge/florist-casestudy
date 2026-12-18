@@ -1,0 +1,4 @@
+.privacy .hero { text-align: center; padding: 6vw; }
+.privacy > div:last-child { max-width: 700px; margin: 48px auto 0; }
+.privacy h2 { font-size: 34px; margin-top: 40px; }
+.privacy a { text-decoration: underline; }

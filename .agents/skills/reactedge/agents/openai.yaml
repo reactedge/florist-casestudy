@@ -1,0 +1,4 @@
+interface:
+  display_name: "ReactEdge widgets"
+  short_description: "Mount and test ReactEdge widgets in Next.js"
+  default_prompt: "Use $reactedge to integrate a widget and verify its server-rendered preview and interactive behaviour."

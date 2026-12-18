@@ -1,0 +1,10 @@
+{
+  "data": {
+    "slides": [
+      { "text": "Local delivery within 24 hours" },
+      { "text": "Hand-tied in Bristol" },
+      { "text": "Fresh seasonal flowers" }
+    ]
+  },
+  "settings": { "theme": "dark", "timer": 5000 }
+}

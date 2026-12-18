@@ -1,0 +1,24 @@
+@import "@reactedge/contactus/styles.css" layer(reactedge);
+
+.contact-page { display: grid; grid-template-columns: 41% 50%; gap: 9%; padding: min(6vw, 90px); }
+.contact-page h1 { font-size: clamp(52px, 6vw, 90px); margin-bottom: 28px; }
+.enquiry { min-width: 0; }
+.enquiry fieldset { margin: 0; border: 0; padding: 0; min-width: 0; }
+.enquiry label { font-weight: 630; margin: 0; }
+.enquiry .contact__field { margin-bottom: 16px; }
+.enquiry :is(input, textarea, select) {
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--cream); border: 1px solid var(--ink);
+  padding: 12px; margin-top: 6px; border-radius: 12px;
+}
+.enquiry select { appearance: auto; }
+.enquiry textarea { min-height: 9rem; resize: vertical; }
+.enquiry button:disabled { opacity: .65; cursor: not-allowed; }
+.enquiry [role="alert"] { margin-top: 12px; font-weight: 600; }
+.enquiry .notice { margin-top: 16px; font-size: 15px; }
+.notice a { text-decoration: underline; }
+.enquiry:not(:has(.contact--success)) .text-link,
+.enquiry:has(.contact--success) :is(.notice, #contactus-turnstile) { display: none; }
+#contactus-turnstile { margin-top: 12px; overflow-x: auto; }
+@media(max-width: 760px) {
+  .contact-page { grid-template-columns: 1fr; gap: 28px; padding-block: 36px; }
+}

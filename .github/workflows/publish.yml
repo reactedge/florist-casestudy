@@ -1,0 +1,97 @@
+name: Publish Poppy and Fern
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: florist-production
+  cancel-in-progress: false
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: nextjs-frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: nextjs-frontend/package.json
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run typecheck
+      - run: pnpm run build
+      - run: node --test test/widget-ssr.test.mjs
+
+  contact-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: contact-api
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  release:
+    needs: [frontend, contact-api]
+    runs-on: ubuntu-latest
+    environment: reactedge
+    timeout-minutes: 20
+    env:
+      WIDGET_SSH_HOST: ${{ secrets.WIDGET_SSH_HOST }}
+      WIDGET_SSH_USER: ${{ secrets.WIDGET_SSH_USER }}
+      APP_DIR: /var/www/flrist-casestudy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Configure SSH
+        env:
+          WIDGET_SSH_KEY: ${{ secrets.WIDGET_SSH_KEY }}
+          WIDGET_SSH_KNOWN_HOSTS: ${{ secrets.WIDGET_SSH_KNOWN_HOSTS }}
+        run: |
+          missing=0
+          for name in WIDGET_SSH_HOST WIDGET_SSH_USER WIDGET_SSH_KEY WIDGET_SSH_KNOWN_HOSTS; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Set $name in the reactedge environment or repository secrets."
+              missing=1
+            fi
+          done
+          if (( missing )); then exit 1; fi
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$WIDGET_SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$WIDGET_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host *\n  StrictHostKeyChecking yes\n  BatchMode yes\n' > ~/.ssh/config
+      - name: Sync application code
+        run: |
+          remote="$WIDGET_SSH_USER@$WIDGET_SSH_HOST"
+          ssh "$remote" "test -s '$APP_DIR/nextjs-frontend/.env' && test -s '$APP_DIR/contact-api/.env'" || {
+            echo "::error::Check SSH access and provision both service .env files under $APP_DIR."
+            exit 1
+          }
+          rsync -rz --exclude '.env*' --exclude node_modules --exclude .next \
+            --exclude inbox --exclude '*.sqlite*' nextjs-frontend contact-api "$remote:$APP_DIR/"
+      - name: Build, restart and check services
+        run: |
+          ssh "$WIDGET_SSH_USER@$WIDGET_SSH_HOST" "cd '$APP_DIR' && bash -se" < .github/deploy.sh

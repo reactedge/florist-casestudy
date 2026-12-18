@@ -1,0 +1,36 @@
+@import "@reactedge/megamenu/styles.css" layer(reactedge);
+
+nav {
+  --nav-color: var(--ink);
+  font-weight: 550;
+  font-size: 16px;
+}
+nav .megamenu { gap: clamp(24px, 3vw, 54px); align-items: center; flex-direction: row; padding: 0; }
+nav .megamenu-item { margin: 0; }
+nav .parent-label { font-size: inherit; border: none; display: inline; }
+nav a { position: relative; }
+nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  background: var(--coral);
+  height: 3px;
+  border-radius: 50%;
+  transform: scaleX(0);
+}
+nav a:hover::after, nav [aria-current]::after { transform: scaleX(1); }
+
+/* Keep the flat links in flow in the preview and in the mobile widget. */
+nav .drawer-overlay, nav .menu-toggle { display: none; }
+nav .drawer { position: static; transform: none; max-width: none; background: transparent; transition: none; }
+footer nav .megamenu { flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .mast nav { order: 3; width: 100%; }
+  nav > div, nav .reactedge-megamenu { width: 100%; }
+  .mast .megamenu { justify-content: center; gap: 7vw; }
+  footer nav .megamenu { gap: 16px; }
+}
+@media (max-width: 700px) {
+  .mast nav { font-size: 14px; }
+  .mast .megamenu { gap: 0; justify-content: space-around; }
+}

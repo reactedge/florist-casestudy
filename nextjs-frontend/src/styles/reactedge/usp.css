@@ -1,0 +1,38 @@
+@import "@reactedge/usp/styles.css" layer(reactedge);
+
+.benefits {
+  display: flex;
+  justify-content: center;
+  gap: 5vw;
+  background: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.benefits .usp-panel {
+  --usp-bg: var(--ink);
+  --usp-color: var(--cream);
+  --usp-arrow-color: var(--cream);
+  --usp-arrow-bg: transparent;
+  width: auto;
+}
+.benefits .usp-item { gap: 10px; min-height: 42.4px; }
+.benefits .usp-item::before {
+  content: "";
+  width: 1.3em;
+  height: 1.3em;
+  mask: var(--icon, url(/truck.svg)) center / contain no-repeat;
+  background: var(--pink);
+}
+.benefits .usp-panel:nth-child(2), .benefits .usp-item:nth-child(2) { --icon: url(/heart.svg); }
+.benefits .usp-panel:nth-child(3), .benefits .usp-item:nth-child(3) { --icon: url(/leaf.svg); }
+@media (max-width: 900px) {
+  .benefits { font-size: 13px; gap: 3vw; }
+  .benefits .usp-panel:nth-child(3) { display: none; }
+}
+@media (max-width: 700px) {
+  .benefits .usp-panel { width: 100%; }
+  .benefits .usp-panel:nth-child(2) { display: none; }
+  .benefits .usp-item { min-height: 34.8px; }
+  .benefits .usp-arrow { font-size: 22px; width: 34px; height: 34px; }
+  .benefits .usp-arrow:focus-visible { outline-offset: -4px; }
+}

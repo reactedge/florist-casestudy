@@ -1,0 +1,8 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+minimumReleaseAgeExclude:
+  - '@reactedge/categoryfaq@0.0.5'
+  - '@reactedge/megamenu@1.0.6'
+  - '@reactedge/usp@2.1.10'
+  - '@reactedge/contactus@0.3.9'

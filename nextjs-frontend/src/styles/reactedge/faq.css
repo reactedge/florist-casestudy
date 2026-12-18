@@ -1,0 +1,10 @@
+@import "@reactedge/categoryfaq/styles.css" layer(reactedge);
+
+.categoryfaq { margin: 0; }
+.categoryfaq__list { margin-top: 32px; border-top: 1px solid var(--line); }
+.categoryfaq__item { border-bottom: 1px solid var(--line); }
+.categoryfaq summary { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-weight: 600; font-size: 18px; }
+.categoryfaq summary::-webkit-details-marker { display: none; }
+.categoryfaq summary::after { content: "+"; font-size: 27px; line-height: 1; }
+.categoryfaq details[open] summary::after { content: "−"; }
+.categoryfaq__answer { padding-bottom: 22px; }

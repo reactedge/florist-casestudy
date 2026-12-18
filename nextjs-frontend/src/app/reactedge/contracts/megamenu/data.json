@@ -1,0 +1,12 @@
+{
+  "main": [
+    { "id": "home", "label": "Home", "url": "/", "children": [] },
+    { "id": "story", "label": "Our story", "url": "/#story", "children": [] },
+    { "id": "faqs", "label": "FAQs", "url": "/#faqs", "children": [] },
+    { "id": "delivery", "label": "Delivery", "url": "/#delivery", "children": [] }
+  ],
+  "footerExtras": [
+    { "id": "contact", "label": "Contact", "url": "/contact", "children": [] },
+    { "id": "privacy", "label": "Privacy", "url": "/privacy", "children": [] }
+  ]
+}
