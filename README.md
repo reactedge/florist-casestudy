@@ -50,3 +50,11 @@ Run **Publish Poppy and Fern** from the Actions tab or push a version tag matchi
 As in Art Mosaic, each runner uses `ssh-keyscan` to populate its SSH known_hosts file. This trusts the host key presented at deployment time. ReactEdge widgets ship with the frontend through pnpm.
 
 Provision Node.js 22.22+, npm, pnpm 12.16.1, rsync, curl and PM2 on the host. The SSH account needs write access to `/var/www/flrist-casestudy`. Before first deployment, create `nextjs-frontend/.env` and `contact-api/.env` there using the templates above. Set the production origins, Turnstile keys, Brevo credentials, sender and recipient. Match the frontend API URL to the API port and service prefix. The PM2 frontend listens on port `3007`. Point the reverse proxy to `http://127.0.0.1:3007`. The workflow preserves both environment files and checks the API status and Contact page before saving the PM2 process list.
+
+## Image licensing
+
+Photographs used in this website are sourced from Pexels and
+remain subject to the Pexels License. They are excluded from
+the source code licence.
+
+https://www.pexels.com/license/
