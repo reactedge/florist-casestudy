@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/page-metadata";
-import Banner from "./reactedge/widgets/Banner";
+import Offers from "./Home/Offers";
 import Story from "./Home/Story";
 import Information from "./Home/Information";
 import "@/styles/home.css";
@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 export default function Home() {
   return (
     <>
-      <Banner />
+      <Offers />
       <Story />
       <Information />
     </>
