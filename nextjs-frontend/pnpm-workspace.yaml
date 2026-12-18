@@ -7,4 +7,5 @@ minimumReleaseAgeExclude:
   - '@reactedge/usp@2.1.10'
   - '@reactedge/contactus@0.3.9'
   - '@reactedge/banner@1.0.1'
+  - '@reactedge/googlereviews@0.0.3'
   - '@reactedge/regionmap@0.3.4'
