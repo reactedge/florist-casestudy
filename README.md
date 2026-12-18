@@ -27,7 +27,7 @@ Both projects have their own PM2 configurations and ignored .env files. For a fr
 
 ## Analytics preferences
 
-Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after consent. Leave it empty to disable analytics. The optional `NEXT_PUBLIC_COOKIE_STORAGE_KEY` defaults to `myflorist:analytics-consent`. Changing it prompts returning visitors to choose again. Cookie settings in the footer clears the current choice and reopens the ReactEdge banner. If analytics was active, open tabs reload to stop running tags.
+Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after consent. Leave it empty to disable analytics. The optional `NEXT_PUBLIC_COOKIE_STORAGE_KEY` defaults to `myflorist:analytics-consent`. Changing it prompts returning visitors to choose again. To choose again, clear the site’s data in your browser.
 
 ## Search and sharing
 
