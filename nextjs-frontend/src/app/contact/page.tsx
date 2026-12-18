@@ -7,8 +7,8 @@ import "@/styles/contact.css";
 
 export const metadata = pageMetadata({
   path: "/contact",
-  title: "Contact Our Bristol Flower Studio",
-  description: "Ask Poppy & Fern about a bespoke bouquet, check delivery to your Bristol postcode or arrange collection from our Bishopston studio.",
+  title: "ReactEdge ContactUs Demo – Cloudflare Turnstile",
+  description: "Try the ReactEdge ContactUs widget on Poppy & Fern’s fictional florist site. See how Cloudflare Turnstile helps filter out automated enquiries.",
   image: { url: "/5409710.webp", alt: "Florist arranging fresh flowers at a wooden workbench" },
 });
 

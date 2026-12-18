@@ -9,9 +9,9 @@
 .story em { display: block; }
 .information { grid-template-columns: 53% 40%; padding-top: 6vw; border-top: 1px solid var(--line); }
 .information h2 { font-size: clamp(36px, 3.2vw, 52px); }
-.delivery { background: var(--pink); padding: clamp(26px, 3vw, 52px); }
+.delivery { perspective: 1100px; background: var(--pink); padding: clamp(26px, 3vw, 52px); }
 .delivery ul { margin-top: 18px; }
-.delivery strong { display: inline-block; width: 3em; }
+.delivery li { display: grid; grid-template-columns: 3.25em 1fr; }
 @media(max-width: 1000px) {
   .story, .information { width: 100%; }
 }
@@ -22,4 +22,21 @@
   .story img { min-height: 0; aspect-ratio: 1.4; height: auto; }
   .story > div { padding: 0 4%; }
   .information { padding-top: 40px; }
+}
+
+.delivery-faces { position: relative; transform-style: preserve-3d; }
+.delivery-faces:has(.delivery-map) { min-height: 392px; }
+.delivery-faces[data-flipped="true"], .delivery-map { transform: rotateY(180deg); }
+.delivery-list, .delivery-map { backface-visibility: hidden; }
+.delivery-map { position: absolute; inset: -18px -10px 0; }
+.delivery-map { font-size: clamp(12px, 1.65vw, 15px); line-height: 1.2; text-align: center; }
+.delivery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 24px; }
+.delivery-actions .button { padding: 10px 16px; gap: 8px; }
+.delivery-actions .text-link { margin: 0; gap: 8px; }
+@media (scripting: none) {
+  .delivery-actions button { display: none; }
+  .delivery-faces:has(.delivery-map) { min-height: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .delivery-faces { transition: transform .5s ease-in-out; }
 }
