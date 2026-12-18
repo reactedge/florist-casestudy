@@ -27,7 +27,7 @@ Both projects have their own PM2 configurations and ignored .env files. For a fr
 
 ## Search and sharing
 
-Set `SITE_URL` in `nextjs-frontend/.env` to the public origin, including HTTPS, before a production build. Use `http://localhost:3000` for local work. Rebuild after changing it. The canonical links, Open Graph URLs, `/robots.txt` and `/sitemap.xml` all use this origin. Bouquet enquiry links share the canonical `/contact` URL.
+Set `SITE_URL=https://florist.reactedge.net` in `nextjs-frontend/.env` before building on the production server. For local-only URLs, use `http://localhost:3000`. Rebuild after changing it. The canonical links, Open Graph URLs, `/robots.txt` and `/sitemap.xml` all use this origin. Bouquet enquiry links share the canonical `/contact` URL.
 
 ## Checks
 
