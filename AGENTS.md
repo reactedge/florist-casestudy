@@ -20,6 +20,18 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # Application architecture
 
+# General instructions
+
+Use the skills below to complete your tasks. Follow their established
+conventions and architectural decisions.
+
+If you identify an improvement that conflicts with these instructions,
+document it in `issues.md` at the project root, explaining the proposed
+change and its benefits. Create the file if it does not exist and append
+new suggestions without overwriting existing entries.
+
+Continue with the current task following the existing instructions.
+
 ## Next.js systems
 
 Use [nextjs-systems](.agents/skills/nextjs-systems/SKILL.md) for

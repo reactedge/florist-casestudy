@@ -1,11 +1,13 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { HeroCard } from "@/components/Cards";
 import "@/styles/privacy.css";
 
-export const metadata = {
-  title: "Privacy notice",
-  description: "How Poppy & Fern handles your contact details and flower enquiries.",
-};
+export const metadata = pageMetadata({
+  path: "/privacy",
+  title: "Privacy Notice",
+  description: "Learn how Poppy & Fern handles your flower enquiries, who processes your details and how to ask us to correct or delete your information.",
+});
 
 export default function Privacy() {
   return (

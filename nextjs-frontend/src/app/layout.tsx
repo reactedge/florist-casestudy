@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/site-config";
+import { siteName } from "@/lib/page-metadata";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "@/styles/globals.css";
@@ -6,8 +8,8 @@ import "@/styles/reactedge/usp.css";
 import "@/styles/reactedge/menu.css";
 
 export const metadata: Metadata = {
-  title: { default: "Poppy & Fern | Independent Bristol Florist", template: "%s | Poppy & Fern" },
-  description: "Seasonal hand-tied bouquets from an independent Bristol florist, with local delivery within 24 hours.",
+  metadataBase: new URL(getSiteUrl()),
+  title: siteName,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

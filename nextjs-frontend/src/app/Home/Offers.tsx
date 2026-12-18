@@ -16,11 +16,13 @@ export default function Offers() {
         <div className="copy">
           <p className="label"><Sun /> Seasonal offer</p>
           <div aria-live="polite" aria-atomic="true">
-            <h1>{offer.first} <em>{offer.last}</em></h1>
+            <h1><span className="sr">Poppy &amp; Fern, Bristol florist. </span>{offer.first} <em>{offer.last}</em></h1>
             <p>{offer.text}</p>
             <span className="sr">From £{offer.price}</span>
           </div>
-          <Link className="button" href={`/contact?bouquet=${encodeURIComponent(offer.name)}`}>Enquire now <ArrowRight /></Link>
+          <Link className="button" href={`/contact?bouquet=${encodeURIComponent(offer.name)}`}>
+            Enquire now<span className="sr"> about {offer.name}</span> <ArrowRight />
+          </Link>
           <div className="controls">
             <button aria-label="Previous offer" onClick={() => step(-1)}><ArrowLeft /></button>
             <button aria-label="Next offer" onClick={() => step(1)}><ArrowRight /></button>

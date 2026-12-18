@@ -31,6 +31,8 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run typecheck
       - run: pnpm run build
+        env:
+          SITE_URL: https://florist.example.test
       - run: node --test test/widget-ssr.test.mjs
 
   deploy-contact-api:

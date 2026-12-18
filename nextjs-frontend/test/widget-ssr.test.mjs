@@ -10,7 +10,9 @@ const { slides } = contract("usp/default").data;
 for (const route of ["index", "privacy"]) {
   const html = read(`.next/server/app/${route}.html`).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   test(`${route} renders the USPs and menu targets before hydration`, () => {
-    for (const { text } of slides) assert.equal(html.split(text).length, 2);
+    const header = html.match(/<header>[\s\S]*?<\/header>/)?.[0];
+    assert.ok(header);
+    for (const { text } of slides) assert.equal(header.split(text).length, 2);
     const menus = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/g);
     assert.equal(menus.length, 2);
     for (const [index, items] of [main, [...main, ...footerExtras]].entries()) {
