@@ -24,7 +24,7 @@ The logo, colour palette and overall content should reflect the identity of a vi
 
 ## Prompt 2
 
-Replace the existing static USP, FAQ, Contact Form and navigation menu with their corresponding ReactEdge widgets.
+Replace the existing static USP, FAQ, Contact Form and navigation menu and Banner with their corresponding ReactEdge widgets.
 
 For each widget:
 - Extract the existing content into a ReactEdge contract.
