@@ -178,6 +178,9 @@ importers:
       '@reactedge/contactus':
         specifier: 0.3.9
         version: 0.3.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@reactedge/cookie-consent':
+        specifier: 1.2.0
+        version: 1.2.0(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@reactedge/megamenu':
         specifier: 1.0.6
         version: 1.0.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -684,6 +687,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@next/third-parties@16.5.2':
+    resolution: {integrity: sha512-XKG9HkO2Muo2b6y9yxn2PMSfhHSUaR3wowQ0FsomrUJ6Snt5RFbMD/QAZolGxV5oj7MCpIOG+g6AdpY6gW8xgw==}
+    peerDependencies:
+      next: ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
+      react: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0
+
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
     engines: {node: '>= 8'}
@@ -711,6 +720,12 @@ packages:
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
+
+  '@reactedge/cookie-consent@1.2.0':
+    resolution: {integrity: sha512-SGpgspa8hWXT35uwaP/jf1caxWo9BLoVNxhcPbB3bSgw2MOpC1nlsdrp7e2qfgn667MI8Cag1Emwq9fm4Xpxeg==}
+    peerDependencies:
+      '@next/third-parties': ^16.4.6
+      react: ^19.0.0
 
   '@reactedge/megamenu@1.0.6':
     resolution: {integrity: sha512-Bd6DoB9Aa9si5Fk0Z6fGiKHyuXeob23AOfv3b55lm3vxSx+Mj6VCa55gLPTkmGZJcSwnBGvw8z4YDAoO7wpyig==}
@@ -2133,6 +2148,9 @@ packages:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
+  third-party-capital@1.0.20:
+    resolution: {integrity: sha512-oB7yIimd8SuGptespDAZnNkzIz+NWaJCu2RMsbs4Wmp9zSDUM8Nhi3s2OOcqYuv3mN4hitXc8DVx+LyUmbUDiA==}
+
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
@@ -2637,6 +2655,12 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.5.3':
     optional: true
 
+  '@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      third-party-capital: 1.0.20
+
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
       '@nodelib/fs.stat': 2.0.5
@@ -2660,6 +2684,11 @@ snapshots:
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+
+  '@reactedge/cookie-consent@1.2.0(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@next/third-parties': 16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
 
   '@reactedge/megamenu@1.0.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -4272,6 +4301,8 @@ snapshots:
   tailwindcss@4.3.3: {}
 
   tapable@2.3.6: {}
+
+  third-party-capital@1.0.20: {}
 
   tinyglobby@0.2.17:
     dependencies:
