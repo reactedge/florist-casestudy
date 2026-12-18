@@ -61,6 +61,7 @@ try {
         await page.getByLabel("Next offer").click();
         await page.getByRole("link", { name: "Enquire now" }).click();
         await page.getByLabel("How can we help?").waitFor();
+        await page.waitForFunction(() => document.querySelector("textarea")?.value.includes("Blush Bouquet"));
         assert.match(await page.locator("textarea").inputValue(), /Blush Bouquet/);
         assert.equal(await page.getByLabel("Reason").inputValue(), "bouquet");
       }
