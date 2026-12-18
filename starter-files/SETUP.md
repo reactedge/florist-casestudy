@@ -34,5 +34,4 @@ Preserve the existing content, visual identity and layout as closely as possible
 
 Follow the ReactEdge integration skill.
 
-## Prompt 3
 

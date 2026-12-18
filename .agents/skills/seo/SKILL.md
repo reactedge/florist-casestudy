@@ -13,6 +13,9 @@ canonical URL and Open Graph tags. Ensure the wording reflects the
 brand identity, business context and purpose of the page.
 
 Generate sitemap.xml and robots.txt using the configured SITE_URL.
+Include all publicly accessible, indexable pages in the sitemap,
+including dynamically generated pages. Use canonical URLs and exclude
+redirects, duplicate URLs and non-indexable pages.
 
 Use Art Mosaic as the reference implementation for SEO integration.
 
