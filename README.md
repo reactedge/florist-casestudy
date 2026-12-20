@@ -19,7 +19,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Visit http://localhost:3000. Without a Turnstile site key, the form posts to the local inbox through the /enquiries rewrite. ReactEdge ContactUs displays a disabled preview without JavaScript and requires JavaScript to submit. Submissions are stored under contact-api/inbox. Keep this mode for local development.
+Visit http://localhost:3000. ReactEdge ContactUs requires JavaScript and a Turnstile token to submit. Set NEXT_PUBLIC_CLOUDFLARE_KEY to a public Turnstile site key valid for local testing. Without a key, Send stays disabled. The /enquiries rewrite routes local submissions to the inbox. Submissions are stored under contact-api/inbox. Keep this mode for local development.
 
 ## Deployment
 
@@ -43,11 +43,11 @@ Set `SITE_URL=https://florist.reactedge.net` in `nextjs-frontend/.env` before bu
 
 In contact-api run `npm run typecheck` and `npm test`. In nextjs-frontend run `pnpm lint`, `pnpm run typecheck`, `pnpm build` and `node --test test/widget-ssr.test.mjs`.
 
-For browser checks install Chromium with `pnpm exec playwright install chromium` or set CHROME to an installed executable. Run the frontend on port 3088 with `PORT=3088 pnpm start`, then run `node --env-file=.env test/seo.mjs` and `node --env-file=.env test/browser.mjs`, then `node --env-file=.env test/consent.mjs`. The SEO check uses the same SITE_URL as the build. For the responsive checks, build with an empty NEXT_PUBLIC_CLOUDFLARE_KEY to avoid loading the external challenge. Set TEST_INBOX=1 only when connected to a disposable local inbox. To check the protected form separately, run `NEXT_PUBLIC_CLOUDFLARE_KEY=local-mock PORT=3088 pnpm dev` and `node test/contact-api.mjs` in separate terminals. The latter intercepts verification and email submission.
+For browser checks install Chromium with `pnpm exec playwright install chromium` or set CHROME to an installed executable. Run the frontend on port 3088 with `PORT=3088 pnpm start`, then run `node --env-file=.env test/seo.mjs` and `node --env-file=.env test/browser.mjs`, then `node --env-file=.env test/consent.mjs`. The SEO check uses the same SITE_URL as the build. For the responsive checks, build with `NEXT_PUBLIC_CLOUDFLARE_KEY=local-mock pnpm build`. The browser test intercepts the external challenge. Set TEST_INBOX=1 only when connected to a disposable local inbox. To check the protected form separately, run `NEXT_PUBLIC_CLOUDFLARE_KEY=local-mock PORT=3088 pnpm dev` and `node test/contact-api.mjs` in separate terminals. The latter intercepts verification and email submission.
 
 ## Content and assets
 
-Seasonal offer content lives in `nextjs-frontend/src/app/reactedge/contracts/banner/home.json`; the contact choices and Open Graph image are derived from that contract. The ReactEdge banner's florist theme assets in `nextjs-frontend/public/assets/banner/florist` match `@reactedge/banner` 1.0.1 and should be upgraded with that package. FAQ content lives in `nextjs-frontend/src/app/reactedge/contracts/categoryfaq`. The ReactEdge FAQ renders native disclosure elements on the server. Photos are local WebP versions of Pexels images [931168](https://www.pexels.com/photo/931168/), [931176](https://www.pexels.com/photo/931176/), [931179](https://www.pexels.com/photo/931179/) and [5409710](https://www.pexels.com/photo/5409710/).
+Seasonal offer content lives in `nextjs-frontend/src/app/reactedge/contracts/banner/home.json`; the contact choices and Open Graph image are derived from that contract. The ReactEdge banner's florist theme assets in `nextjs-frontend/public/assets/banner/florist` match `@reactedge/banner` 2.0.0 and should be upgraded with that package. FAQ content lives in `nextjs-frontend/src/app/reactedge/contracts/categoryfaq`. The ReactEdge FAQ renders native disclosure elements on the server. Photos are local WebP versions of Pexels images [931168](https://www.pexels.com/photo/931168/), [931176](https://www.pexels.com/photo/931176/), [931179](https://www.pexels.com/photo/931179/) and [5409710](https://www.pexels.com/photo/5409710/).
 
 ## GitHub Actions
 

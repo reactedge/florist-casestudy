@@ -173,26 +173,26 @@ importers:
         specifier: ^5.3.2
         version: 5.3.2
       '@reactedge/banner':
-        specifier: 1.0.1
-        version: 1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 2.0.0
+        version: 2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/categoryfaq':
-        specifier: 0.0.5
-        version: 0.0.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.0.0
+        version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/contactus':
-        specifier: 0.3.9
-        version: 0.3.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.0.0
+        version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/cookie-consent':
         specifier: 1.2.0
         version: 1.2.0(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@reactedge/megamenu':
-        specifier: 1.0.6
-        version: 1.0.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 2.0.0
+        version: 2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/regionmap':
-        specifier: 0.3.4
-        version: 0.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.0.0
+        version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/usp':
-        specifier: 2.1.10
-        version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 3.0.1
+        version: 3.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.94.0
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
@@ -715,20 +715,20 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@reactedge/banner@1.0.1':
-    resolution: {integrity: sha512-0kwAyxh7zelDfsJO20LT6lu+ZsusPxbA+b2MBWvZGOEfEnSW3jVUax2j2pzdlyVYKx/mYEHDKrf5EoWXqMfvsQ==}
+  '@reactedge/banner@2.0.0':
+    resolution: {integrity: sha512-7ZgttWSbiQsa1ZM3Q2BcuRJqz+ciIxJj7NwKr2HpMAOV5bpkrxC25Mw4kWl+RqPXYQaw4c74MPScKUSF67pSbQ==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/categoryfaq@0.0.5':
-    resolution: {integrity: sha512-GSZgT/Ntds9aN/wqhmYdhh8AhfOhxOBOP/Laqw6OJttc9RB7Fo6i7TNC5dCy/O5qLof6/byVDhoCBU/VQgGAxw==}
+  '@reactedge/categoryfaq@1.0.0':
+    resolution: {integrity: sha512-MR8lw7Zci3AyhFEa3y9nzc2/XjUa72AO5SCArAQ4SLCGpCQA0ItzGGZecIWUfXTtgQhCQmqcQalX6w5V3E3bdw==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/contactus@0.3.9':
-    resolution: {integrity: sha512-v4leRFLP1RSH63SLXyji/0m084+QYlPGCEOLBcI7+RU5lqWDBbKUmzLfxUnwJyBuF7FTSnrkI1Sn25ykorkYEA==}
+  '@reactedge/contactus@1.0.0':
+    resolution: {integrity: sha512-lyONjfxlXVKtH3DiaHdtE4GNV3dhSxtrPHz2ge6xqzF+e4EDlyzlmpJUvm8o/kL3dVYBf7H4vWVqESEYa/5I1g==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -739,20 +739,20 @@ packages:
       '@next/third-parties': ^16.4.6
       react: ^19.0.0
 
-  '@reactedge/megamenu@1.0.6':
-    resolution: {integrity: sha512-Bd6DoB9Aa9si5Fk0Z6fGiKHyuXeob23AOfv3b55lm3vxSx+Mj6VCa55gLPTkmGZJcSwnBGvw8z4YDAoO7wpyig==}
+  '@reactedge/megamenu@2.0.0':
+    resolution: {integrity: sha512-6KBPaN6vFq1l38EuuLkakmjW9ugOQySNq0C2bx7p/QpG/QM85UiH3QxFxQ9AxtRU22wucu77LwLLUq0aLEkAog==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/regionmap@0.3.4':
-    resolution: {integrity: sha512-xZOzSw31iugybHaGjCwF5xBtOA8oyDNoP95+I+PJ7MUZiXEJrcUN/b+dipmnb1WYKUKbijwQsZ7feLppKrQaVg==}
+  '@reactedge/regionmap@1.0.0':
+    resolution: {integrity: sha512-d2Fv2LCcVEbATTlYsNSsFi3iEjKhftP+yKOumSx1zQCp+Nm2QonYnaaCpOn0xOvxoJW0+v+QzRxJzO0KUDm7AA==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/usp@2.1.10':
-    resolution: {integrity: sha512-/DWN7lZkaDi5ctC7ecA9pL55vl9kpA8DCKb5H8aRXoT10WYkZhUHQakv3fvbLrfj6JBRN/nlTujQiqIqCVi0rg==}
+  '@reactedge/usp@3.0.1':
+    resolution: {integrity: sha512-EyAyMiY65KtYlXRMxoCerP8AJzt0cLFY23A4scT2NWNv5yKIjhxk/WhbA5E/4QFFuT4JBEbD96O3JqqtIaSL6A==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -2693,17 +2693,17 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@reactedge/banner@1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/banner@2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/categoryfaq@0.0.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/categoryfaq@1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/contactus@0.3.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/contactus@1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -2713,17 +2713,17 @@ snapshots:
       '@next/third-parties': 16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       react: 19.3.1
 
-  '@reactedge/megamenu@1.0.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/megamenu@2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/regionmap@0.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/regionmap@1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/usp@2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/usp@3.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
