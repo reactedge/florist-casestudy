@@ -1,3 +1,4 @@
+import { mockTurnstile } from "./turnstile.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
@@ -8,6 +9,7 @@ try {
   for (const width of [1440, 390, 768, 320]) {
     const page = await browser.newPage({ baseURL, viewport: { width, height: 900 }, javaScriptEnabled: width !== 768 });
     await page.route("https://www.googletagmanager.com/**", route => route.fulfill({ contentType: "application/javascript", body: "" }));
+    await mockTurnstile(page);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     page.on("console", event => {

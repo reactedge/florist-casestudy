@@ -1,3 +1,4 @@
+import { mockTurnstile } from "./turnstile.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 // Run against a frontend with NEXT_PUBLIC_CLOUDFLARE_KEY set. No external requests.
@@ -6,14 +7,7 @@ try {
   const page = await browser.newPage({ baseURL: "http://127.0.0.1:3088" });
   page.setDefaultTimeout(10000);
   page.on("pageerror", e => console.error(e.message));
-  await page.route("https://challenges.cloudflare.com/**", route => {
-    return route.fulfill({ contentType: "application/javascript", body: `
-      window.turnstile = {
-        render(el, opts) { this.opts = opts; opts.callback("mock-token"); return "widget-id"; },
-        remove() {}
-      };
-    ` });
-  });
+  await mockTurnstile(page);
   const requests = [];
   await page.route("**/enquiries", route => {
     requests.push(route.request().postDataJSON());

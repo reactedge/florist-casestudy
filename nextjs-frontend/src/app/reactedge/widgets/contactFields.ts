@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 // The published client renders sibling labels and offers no field defaults.
 // Supply accessible names and pass the offer through the widget's normal input events.
 export function prepareFields(form: Element, bouquet?: string) {
@@ -20,22 +18,4 @@ export function prepareFields(form: Element, bouquet?: string) {
     message.setRangeText(`I’m interested in the ${bouquet} bouquet. `);
     message.dispatchEvent(new Event("input", { bubbles: true }));
   }
-}
-
-// ContactUs 0.3.9 reports submission failures through its activity event.
-export function useContactError() {
-  const [error, setError] = useState("");
-  useEffect(() => {
-    function report(event: Event) {
-      if (!(event instanceof CustomEvent) || event.detail?.widget !== "contactus") return;
-      const { phase, level } = event.detail;
-      if (phase === "submit") {
-        setError(level === "error" ? "We couldn’t confirm delivery. Please check your details and try again." : "");
-      }
-      if (phase === "turnstile-load") setError("Verification couldn’t load. Please refresh the page.");
-    }
-    window.addEventListener("reactedge:activity", report);
-    return () => window.removeEventListener("reactedge:activity", report);
-  }, []);
-  return error;
 }
