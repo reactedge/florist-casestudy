@@ -35,8 +35,8 @@ The outline in `nextjs-frontend/src/app/reactedge/contracts/regionmap/default.js
 
 Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after consent. Leave it empty to disable analytics. Visitors can change their choice in Cookie settings.
 
-- Rename any existing `NEXT_PUBLIC_COOKIE_STORAGE_KEY` to `NEXT_PUBLIC_GTM_COOKIE`. Keep the same value to reuse the storage key. The default is `myflorist:analytics-consent`. Version 1.3.1 asks again for older choices saved without a timestamp.
-- Set `NEXT_PUBLIC_PRIVACY_POLICY_URL` to a root-relative path or HTTPS URL. The default is `"/privacy#cookies"`. Quote the value so the fragment survives .env parsing.
+- Rename any existing `NEXT_PUBLIC_COOKIE_STORAGE_KEY` to `NEXT_PUBLIC_GTM_COOKIE`. Keep the same value to reuse the storage key. To preserve the former site default, set `NEXT_PUBLIC_GTM_COOKIE=myflorist:analytics-consent`. A blank value lets ReactEdge choose its storage key. Version 1.3.1 asks again for older choices saved without a timestamp.
+- Set `NEXT_PUBLIC_PRIVACY_POLICY_URL` to a root-relative path or HTTPS URL. Use `"/privacy#cookies"` for this site and keep the quotes to preserve the fragment. Leave it blank to omit the banner link.
 - Rebuild after changing public settings.
 
 ## Search and sharing
