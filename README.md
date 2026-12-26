@@ -63,7 +63,9 @@ Run **Publish Poppy and Fern** from the Actions tab or push a version tag matchi
 
 As in Art Mosaic, each runner uses `ssh-keyscan` to populate its SSH known_hosts file. This trusts the host key presented at deployment time. ReactEdge widgets ship with the frontend through pnpm.
 
-Provision Node.js 22.22+, npm, pnpm 12.16.1, rsync, curl and PM2 on the host. The SSH account needs write access to `/var/www/flrist-casestudy`. Before first deployment, create `nextjs-frontend/.env` and `contact-api/.env` there using the templates above. Set the production origins, Turnstile keys, Brevo credentials, sender and recipient. Match the frontend API URL to the API port and service prefix.
+Provision Node.js 22.22+, npm, pnpm 12.16.1, rsync, curl and PM2 on the host. Both workflows derive the deployment directory from the GitHub repository name. The SSH account needs write access to `/var/www/florist-casestudy`. Before first deployment, create `nextjs-frontend/.env` and `contact-api/.env` there using the templates above. Set the production origins, Turnstile keys, Brevo credentials, sender and recipient. Match the frontend API URL to the API port and service prefix.
+
+If the server uses the former `/var/www/flrist-casestudy` path, migrate both service directories including their hidden `.env` files to `/var/www/florist-casestudy` before the next release. Check that the PM2 working directories point to the new locations.
 
 PM2 reads `APP_NAME` and `PORT` directly from the deployed frontend’s `.env`. For the existing deployment set `APP_NAME=poppy-and-fern` and `PORT=3007` to keep the same process and reverse proxy upstream. Changing the name starts a separate process. Use a unique name starting with a letter or digit and containing only letters, digits, dots, underscores or hyphens. Numeric names and `all` are reserved. Use a port from 1 to 65535 without leading zeros. Run `node ecosystem.config.cjs` in the deployment directory to validate both values. The workflow preserves both environment files and checks the API status and Contact page before saving the PM2 process list.
 
