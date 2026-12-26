@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: flrist-casestudy-production
+  group: ${{ github.repository }}-production
   cancel-in-progress: false
 
 jobs:
@@ -30,6 +30,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
       - run: pnpm run typecheck
+      - run: node --test test/deployment.test.mjs
       - run: pnpm run build
         env:
           SITE_URL: https://florist.reactedge.net
@@ -48,6 +49,7 @@ jobs:
     env:
       SSH_HOST: ${{ secrets.WIDGET_SSH_HOST }}
       SSH_USER: ${{ secrets.WIDGET_SSH_USER }}
+      FRONTEND_DIR: /var/www/${{ github.event.repository.name }}/nextjs-frontend
 
     steps:
       - name: Checkout
@@ -72,7 +74,6 @@ jobs:
 
       - name: Sync Next.js frontend
         run: |
-          ssh "$SSH_USER@$SSH_HOST" 'mkdir -p /var/www/flrist-casestudy/nextjs-frontend'
           rsync -avz \
             --delete \
             --exclude ".git" \
@@ -81,29 +82,18 @@ jobs:
             --exclude "node_modules" \
             --exclude ".next" \
             nextjs-frontend/ \
-            "$SSH_USER@$SSH_HOST:/var/www/flrist-casestudy/nextjs-frontend/"
+            "$SSH_USER@$SSH_HOST:$FRONTEND_DIR/"
 
       - name: Install, build and restart
         run: |
-          ssh "$SSH_USER@$SSH_HOST" 'bash -se' << 'EOF'
+          ssh "$SSH_USER@$SSH_HOST" "bash -se -- '$FRONTEND_DIR'" << 'EOF'
             set -eu
-            cd /var/www/flrist-casestudy/nextjs-frontend
+            cd "$1"
+            node ecosystem.config.cjs
 
             pnpm install --frozen-lockfile
             pnpm run build
-            frontend_port=$(node -p "require('./ecosystem.config.cjs').apps[0].env.PORT")
-            pm2 startOrRestart ecosystem.config.cjs --only poppy-and-fern --update-env
-            check_page() {
-              local html
-              html=$(curl -fsS --retry 8 --retry-connrefused --retry-delay 2 "http://127.0.0.1:$frontend_port$1")
-              if [[ "$html" != *"Poppy &amp; Fern"* || "$html" != *"$2"* ]]; then
-                echo "Unexpected page at $1" >&2
-                return 1
-              fi
-              echo "Verified $1 on port $frontend_port"
-            }
-            check_page / 'id="faqs"'
-            check_page /privacy '<title>Privacy Notice | Poppy &amp; Fern</title>'
-            check_page /contact 'data-contact-form="true"'
+            pm2 startOrRestart ecosystem.config.cjs --update-env
+            bash test/check-pages.sh
             pm2 save
           EOF

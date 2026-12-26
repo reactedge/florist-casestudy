@@ -14,7 +14,7 @@ jobs:
     env:
       SSH_HOST: ${{ secrets.WIDGET_SSH_HOST }}
       SSH_USER: ${{ secrets.WIDGET_SSH_USER }}
-      API_DIR: /var/www/flrist-casestudy/contact-api
+      API_DIR: /var/www/${{ github.event.repository.name }}/contact-api
 
     steps:
       - name: Checkout

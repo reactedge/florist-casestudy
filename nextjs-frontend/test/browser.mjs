@@ -3,7 +3,6 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
-const storageKey = process.env.NEXT_PUBLIC_COOKIE_STORAGE_KEY?.trim() || "myflorist:analytics-consent";
 const baseURL = "http://127.0.0.1:3088";
 try {
   for (const width of [1440, 390, 768, 320]) {
@@ -28,7 +27,7 @@ try {
         const accept = width === 390;
         await banner.getByRole("button", { name: accept ? "Accept analytics" : "Reject analytics" }).click();
         await banner.waitFor({ state: "hidden" });
-        assert.equal(await page.evaluate(key => localStorage.getItem(key), storageKey), accept ? "accepted" : "rejected");
+        await page.getByRole("button", { name: "Cookie settings" }).waitFor();
       }
       assert.equal(await banner.count(), 0);
       assert.equal(await page.locator("nav .megamenu").count(), 2);

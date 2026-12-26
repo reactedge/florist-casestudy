@@ -22,8 +22,8 @@ export default function Privacy() {
         <p>We keep enquiries in our private inbox while we handle your request and any follow-up.
           For email delivery, Cloudflare Turnstile checks for automated submissions and Brevo sends your enquiry to our studio.
           Our hosting provider may process this information to run the service. We don’t sell your details or add you to marketing lists.</p>
-        <h2>Cookies and analytics</h2>
-        <p>We save your analytics choice in your browser’s local storage. Clear this site’s data to choose again.</p>
+        <h2 id="cookies">Cookies and analytics</h2>
+        <p>We save your analytics choice in your browser’s local storage. Use Cookie settings to change your choice.</p>
         <p>When analytics is enabled, we only load Google Tag Manager if you accept analytics cookies.
           These cookies help us understand how visitors use the site. We don’t use advertising cookies.</p>
         <p>We serve the photos and typefaces directly from our website.</p>
