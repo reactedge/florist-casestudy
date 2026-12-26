@@ -1,5 +1,5 @@
 import { CookieConsent } from "@reactedge/cookie-consent";
-import { consentKey, gtmId } from "./reactedge/runtime";
+import { consentKey, gtmId, privacyPolicyUrl } from "./reactedge/runtime";
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-config";
 import { siteName } from "@/lib/page-metadata";
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="wrap" id="main">{children}</main>
         <Footer />
-        <CookieConsent gtmId={gtmId} storageKey={consentKey} />
+        <CookieConsent gtmId={gtmId} storageKey={consentKey} privacyPolicyUrl={privacyPolicyUrl} />
       </body>
     </html>
   );

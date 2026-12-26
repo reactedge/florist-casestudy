@@ -88,11 +88,11 @@ jobs:
           ssh "$SSH_USER@$SSH_HOST" 'bash -se' << 'EOF'
             set -eu
             cd /var/www/flrist-casestudy/nextjs-frontend
+            frontend_port=$(node -p "require('./ecosystem.config.cjs').apps[0].env.PORT")
 
             pnpm install --frozen-lockfile
             pnpm run build
-            frontend_port=$(node -p "require('./ecosystem.config.cjs').apps[0].env.PORT")
-            pm2 startOrRestart ecosystem.config.cjs --only poppy-and-fern --update-env
+            pm2 startOrRestart ecosystem.config.cjs --update-env
             check_page() {
               local html
               html=$(curl -fsS --retry 8 --retry-connrefused --retry-delay 2 "http://127.0.0.1:$frontend_port$1")

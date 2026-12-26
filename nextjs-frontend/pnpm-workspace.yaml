@@ -8,3 +8,4 @@ minimumReleaseAgeExclude:
   - '@reactedge/contactus@1.0.0'
   - '@reactedge/banner@2.0.0'
   - '@reactedge/regionmap@1.0.0'
+  - '@reactedge/cookie-consent@1.3.1'
