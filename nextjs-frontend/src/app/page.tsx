@@ -7,8 +7,10 @@ import "@/styles/reactedge/faq.css";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "ReactEdge Widget Demo – Banner, CMSBlock & RegionMap",
-  description: "Meet Poppy & Fern, a fictional Bristol florist. Explore ReactEdge Banner, read our story in CMSBlock and flip the delivery card to see RegionMap.",
+  title: "ReactEdge Widgets in Next.js – Florist Case Study",
+  description:
+    "Separate JSON contracts let Poppy & Fern update each CMSBlock, Banner and MegaMenu independently. " +
+    "The interactive RegionMap loads only when visitors flip the 24-hour delivery schedule.",
 });
 
 export default function Home() {
