@@ -36,13 +36,8 @@ jobs:
           SITE_URL: https://florist.reactedge.net
       - run: node --test test/widget-ssr.test.mjs
 
-  deploy-contact-api:
-    needs: typecheck
-    uses: ./.github/workflows/deploy-contact-api.yml
-    secrets: inherit
-
   release:
-    needs: deploy-contact-api
+    needs: typecheck
     runs-on: ubuntu-latest
     environment: reactedge
 

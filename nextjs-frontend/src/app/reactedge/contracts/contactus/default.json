@@ -2,7 +2,7 @@
   "data": {
     "title": "",
     "intro": "",
-    "endpoint": "/enquiries",
+    "endpoint": "https://contact.reactedge.net/contact/send/message",
     "categories": [
       { "value": "general", "label": "General enquiry" },
       { "value": "bouquet", "label": "Order a bouquet" },
