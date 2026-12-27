@@ -51,7 +51,38 @@ For browser checks install Chromium with `pnpm exec playwright install chromium`
 
 ## Content and assets
 
-Seasonal offer content lives in `nextjs-frontend/src/app/reactedge/contracts/banner/home.json`; the contact choices and Open Graph image are derived from that contract. CMSBlock renders the story and delivery card from the structured contracts in `nextjs-frontend/src/app/reactedge/contracts/cmsblock/` at build time. The story uses [florist-banner.json](https://github.com/reactedge/widget-cmsblock/blob/main/public/florist-banner.json). No live CMS connection is required. The ReactEdge banner's florist theme assets in `nextjs-frontend/public/assets/banner/florist` match `@reactedge/banner` 2.0.0 and should be upgraded with that package. FAQ content lives in `nextjs-frontend/src/app/reactedge/contracts/categoryfaq`. The ReactEdge FAQ renders native disclosure elements on the server. Photos are local WebP versions of Pexels images [931168](https://www.pexels.com/photo/931168/), [931176](https://www.pexels.com/photo/931176/), [931179](https://www.pexels.com/photo/931179/) and [5409710](https://www.pexels.com/photo/5409710/).
+### Edit a homepage CMS block
+
+Each block has its own ReactEdge JSON contract. To update the displayed content, edit **`data.structured.initialContent`** in the relevant file. No React changes or live CMS connection are needed.
+
+| Homepage block | Contract | What you can edit |
+| --- | --- | --- |
+| Our story, including the photo on the left | [florist-banner.json](nextjs-frontend/src/app/reactedge/contracts/cmsblock/florist-banner.json) | Photo, alternative text, heading, paragraphs and contact link |
+| Local delivery, on the front of the map card | [florist-region.json](nextjs-frontend/src/app/reactedge/contracts/cmsblock/florist-region.json) | Delivery time, postcode list, map button label and contact link |
+
+1. Open the contract and search for `"initialContent"`. Leave `blockId`, `templateId`, `fields` and the integration settings unchanged. The top-level `data.title` and the labels in `fields` do not control the visible copy.
+2. Edit the values inside `initialContent`. For example, to change “Our story” to “Meet the team”, change `eyebrow`. To change “Your local Bristol florist”, edit `title`. The following example shows just three entries. Keep the other entries in place.
+
+   ```json
+   {
+     "eyebrow": "Meet the team",
+     "title": "Our Bristol flower studio",
+     "content": "<p>We’re Poppy &amp; Fern.</p>\n<p>We hand-tie every bouquet in Bishopston.</p>"
+   }
+   ```
+
+3. Save the JSON and check [the story](http://localhost:3000/#story) or [the delivery card](http://localhost:3000/#delivery) using the [local preview](#local-preview). Check the image, text and links at mobile and desktop widths.
+4. Commit the edited contract and deploy a fresh frontend build. Next.js renders these blocks at build time.
+
+**Images and links.** For the story photo, set `image.src` to an existing public path such as `/5409710.webp` and update `image.alt` to describe it. A new photo also needs its file in `nextjs-frontend/public/`. The story has one `cta` object. Edit `cta.label` for the link text and `cta.href` for the destination. Keep `className` to preserve styling.
+
+**Delivery actions.** The delivery block has a `cta` array. Edit the `label` of the entry with `href` set to `#delivery-map` to rename the green button. Keep that exact destination so the button flips the card. The button requires a configured Google Maps key. The `/contact` entry controls the postcode enquiry link.
+
+**Delivery area.** Edit the list items in `content` using the existing HTML pattern, for example `<li><strong>BS8</strong> Clifton &amp; Hotwells</li>`. If the boundary changes too, update the separate [RegionMap contract](nextjs-frontend/src/app/reactedge/contracts/regionmap/default.json) and check the [local delivery map](#local-delivery-map).
+
+### Seasonal banner, FAQs and assets
+
+The top carousel uses [banner/home.json](nextjs-frontend/src/app/reactedge/contracts/banner/home.json). Its offers also supply the contact choices and Open Graph image. The ReactEdge banner's florist theme assets in `nextjs-frontend/public/assets/banner/florist` match `@reactedge/banner` 2.0.0 and should be upgraded with that package. FAQ content lives in `nextjs-frontend/src/app/reactedge/contracts/categoryfaq`. The ReactEdge FAQ renders native disclosure elements on the server. Photos are local WebP versions of Pexels images [931168](https://www.pexels.com/photo/931168/), [931176](https://www.pexels.com/photo/931176/), [931179](https://www.pexels.com/photo/931179/) and [5409710](https://www.pexels.com/photo/5409710/).
 
 ## GitHub Actions
 
