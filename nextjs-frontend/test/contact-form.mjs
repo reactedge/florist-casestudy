@@ -9,7 +9,10 @@ try {
   page.on("pageerror", e => console.error(e.message));
   await mockTurnstile(page);
   const requests = [];
-  await page.route("**/enquiries", route => {
+  const endpoint = process.env.CONTACT_MESSAGE_SERVICE_URL || "https://contact.reactedge.net/contact/send/message";
+  await page.route("**/*", route => {
+    if (route.request().method() !== "POST") return route.fallback();
+    assert.equal(route.request().url(), endpoint);
     requests.push(route.request().postDataJSON());
     return requests.length === 1
       ? route.fulfill({ status: 400, json: { reason: "message-too-long" } })

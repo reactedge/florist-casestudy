@@ -67,15 +67,6 @@ try {
         assert.equal(await page.getByLabel("Reason").inputValue(), "bouquet");
       }
     }
-    if (process.env.TEST_INBOX && width === 390) {
-      await page.getByLabel("Your name").fill("Test Florist");
-      await page.getByLabel("Email address").fill("test@example.invalid");
-      await page.fill("textarea", "Local test enquiry");
-      await page.getByRole("button", { name: "Send" }).click();
-      await page.getByText("Thank you").waitFor();
-      const invalid = await page.request.post("/enquiries", { data: { fields: { name: "test" }, category: "general" } });
-      assert.equal(invalid.status(),422);
-    }
     assert.deepEqual(errors, []);
     console.log("Passed", width);
     await page.close();

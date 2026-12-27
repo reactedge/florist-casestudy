@@ -4,11 +4,12 @@ import { Widget } from "@reactedge/contactus";
 import { WidgetComponent as ContactUsSSR } from "@reactedge/contactus/ssr";
 import Link from "next/link";
 import WidgetHost from "../WidgetHost";
-import contract from "../contracts/contactus/default.json";
+import defaults from "../contracts/contactus/default.json";
 import { contactRuntime as runtime } from "../runtime";
 import { prepareFields } from "./contactFields";
 
-export default function ContactUs({ bouquet }: { bouquet?: string }) {
+export default function ContactUs({ bouquet, endpoint }: { bouquet?: string, endpoint?: string }) {
+  const contract = endpoint ? { ...defaults, data: { ...defaults.data, endpoint } } : defaults;
   return (
     <div className="enquiry">
       <WidgetHost widget={Widget} options={{ contract, runtime }} readySelector="[data-contact-form]"
