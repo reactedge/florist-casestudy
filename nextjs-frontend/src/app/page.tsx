@@ -7,8 +7,8 @@ import "@/styles/reactedge/faq.css";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "ReactEdge Widget Demo – Banner & RegionMap",
-  description: "See two ReactEdge widgets in action on a fictional florist site. Watch the animated hero banner, then flip Poppy & Fern’s delivery card to explore RegionMap.",
+  title: "ReactEdge Widget Demo – Banner, CMSBlock & RegionMap",
+  description: "Meet Poppy & Fern, a fictional Bristol florist. Explore ReactEdge Banner, read our story in CMSBlock and flip the delivery card to see RegionMap.",
 });
 
 export default function Home() {

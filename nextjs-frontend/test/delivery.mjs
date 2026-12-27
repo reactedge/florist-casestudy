@@ -44,6 +44,12 @@ try {
       });
     });
     await page.goto("http://127.0.0.1:3088/", { waitUntil: "networkidle" });
+    const story = page.locator("#story .reactedge-cmsblock");
+    const photo = await story.locator("img").boundingBox();
+    const copy = await story.locator("h2").boundingBox();
+    assert.ok(copy.width > 0 && copy.x + copy.width <= width);
+    assert.ok(width > 700 ? photo.x + photo.width <= copy.x : photo.y + photo.height <= copy.y);
+    assert.equal(await story.getByRole("link").getAttribute("href"), "/contact");
     const card = page.locator(".delivery");
     const button = card.locator(".delivery-actions button");
     assert.equal(await card.getByRole("listitem").count(), 4);
@@ -52,10 +58,16 @@ try {
     if (width === 390) {
       assert.equal(await button.isVisible(), false);
     } else {
+      assert.equal(await button.innerText(), "View map");
+      assert.deepEqual(await button.evaluate(el => {
+        const { backgroundColor, color, padding, borderRadius, gap } = getComputedStyle(el);
+        return [backgroundColor, color, padding, borderRadius, gap];
+      }), ["rgb(25, 62, 48)", "rgb(255, 252, 244)", "10px 16px", "100px", "8px"]);
       const height = (await card.boundingBox()).height;
       await button.press("Enter");
       const map = card.locator(".delivery-map");
       await page.locator("body[data-vertices]").waitFor({ state: "attached" });
+      assert.equal(await button.innerText(), "View list");
       assert.equal(await map.getByRole("heading").count(), 1);
       assert.equal(await card.locator(".delivery-list").evaluate(el => el.inert), true);
       assert.equal((await card.boundingBox()).height, height);
