@@ -2,6 +2,7 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
+  - '@reactedge/cmsblock@1.0.0'
   - '@reactedge/categoryfaq@1.0.0'
   - '@reactedge/megamenu@2.0.0'
   - '@reactedge/usp@3.0.1'

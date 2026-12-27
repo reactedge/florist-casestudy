@@ -178,6 +178,9 @@ importers:
       '@reactedge/categoryfaq':
         specifier: 1.0.0
         version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@reactedge/cmsblock':
+        specifier: 1.0.0
+        version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/contactus':
         specifier: 1.0.0
         version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -723,6 +726,12 @@ packages:
 
   '@reactedge/categoryfaq@1.0.0':
     resolution: {integrity: sha512-MR8lw7Zci3AyhFEa3y9nzc2/XjUa72AO5SCArAQ4SLCGpCQA0ItzGGZecIWUfXTtgQhCQmqcQalX6w5V3E3bdw==}
+    peerDependencies:
+      react: ^19.2.0
+      react-dom: ^19.2.0
+
+  '@reactedge/cmsblock@1.0.0':
+    resolution: {integrity: sha512-NXx2FO0JtrAvhMwDVNjflxrkYkLnupHEM3njq9WpyUMuwRV/1YcEWRv0g/5727Z+zpyJp10Om5CgonWg3BaO2g==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -2699,6 +2708,11 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@reactedge/categoryfaq@1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  '@reactedge/cmsblock@1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

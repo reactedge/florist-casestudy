@@ -35,6 +35,18 @@ for (const route of ["index", "privacy"]) {
       assert.equal(html.split(answer).length, 2);
     }
   });
+  if (route === "index") test("CMSBlock renders the story and delivery front once before hydration", () => {
+    const story = contract("cmsblock/florist-banner").data.structured.initialContent;
+    const delivery = contract("cmsblock/florist-region").data.structured.initialContent;
+    assert.equal(html.split('class="reactedge-cmsblock"').length, 3);
+    for (const block of [story, delivery]) {
+      assert.equal(html.split(`<h2>${block.title}</h2>`).length, 2);
+      assert.equal(html.split(block.content).length, 2);
+    }
+    assert.ok(html.includes(`src="${story.image.src}" alt="${story.image.alt}"`));
+    assert.equal(html.split(story.cta.label).length, 2);
+    assert.equal(html.split("Check your postcode").length, 2);
+  });
   if (route === "index") test("ReactEdge banner offer is rendered with its package assets", () => {
     const { slides } = contract("banner/home").data;
     const [first] = slides;
