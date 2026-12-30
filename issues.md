@@ -20,3 +20,7 @@ Codex discovers the [GDPR skill](.agents/skills/GDPR/SKILL.md), but `AGENTS.md` 
 The withdrawal request above belongs in `@reactedge/cookie-consent`. Version 1.2.0 exposes only `gtmId` and `storageKey`. It has no public control or API to reopen the banner. Add a keyboard-accessible settings control to the package so it handles consent storage, updates across tabs and stopping active analytics when consent is withdrawn. This keeps consuming sites independent of the widget’s storage format and internal events.
 
 Once published, use the package control in the shared footer, update the privacy notice and extend the browser checks to cover changing both choices and stopping mocked analytics after withdrawal.
+
+## Publish the journey-enabled ContactUs package
+
+The ReactEdge integration skill calls for published npm packages. The latest published ContactUs 1.0.0 lacks the journey API requested for the florist demo. The site temporarily pins the unmodified ReactEdge package built from upstream 5efe970. Switch to a published version containing that revision when available and remove the local archive so future upgrades use normal registry checks.

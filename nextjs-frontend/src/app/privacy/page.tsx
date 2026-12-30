@@ -26,6 +26,9 @@ export default function Privacy() {
         <p>We save your analytics choice in your browser’s local storage. Use Cookie settings to change your choice.</p>
         <p>When analytics is enabled, we only load Google Tag Manager if you accept analytics cookies.
           These cookies help us understand how visitors use the site. We don’t use advertising cookies.</p>
+        <p>If you accept analytics, we record when you see, start and submit the contact form.
+          Random IDs link those steps to receipt by our service and acceptance by our email provider.
+          These analytics exclude your name, email address and message. You can send an enquiry without accepting analytics.</p>
         <p>We serve the photos and typefaces directly from our website.</p>
         <h2>Your information</h2>
         <p>To ask for a copy, correction or deletion of your details, <Link href="/contact">contact the studio</Link> using the email

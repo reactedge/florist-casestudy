@@ -6,7 +6,7 @@ type WidgetHostProps<Options extends object> = {
   widget: (props: Options & { container: HTMLDivElement }) => void | HTMLDivElement;
   options: Options;
   readySelector: string;
-  onReady?: (element: Element) => void;
+  onReady?: (element: Element, host: HTMLDivElement) => void;
   children: ReactNode;
 };
 
@@ -38,7 +38,7 @@ export default function WidgetHost<Options extends object>({
       const element = root.querySelector(readySelector);
       if (element) {
         observer.disconnect();
-        onReady?.(element);
+        onReady?.(element, host);
         setReady(true);
       }
     }

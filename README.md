@@ -27,11 +27,41 @@ The outline in `nextjs-frontend/src/app/reactedge/contracts/regionmap/default.js
 
 ## Analytics preferences
 
-Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after consent. Leave it empty to disable analytics. Visitors can change their choice in Cookie settings.
+Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after consent. Leave it empty to disable GTM. Contact journey tracking has its own setting. Visitors can change their choice in Cookie settings.
 
-- Rename any existing `NEXT_PUBLIC_COOKIE_STORAGE_KEY` to `NEXT_PUBLIC_GTM_COOKIE`. Keep the same value to reuse the storage key. To preserve the former site default, set `NEXT_PUBLIC_GTM_COOKIE=myflorist:analytics-consent`. A blank value lets ReactEdge choose its storage key. Version 1.3.1 asks again for older choices saved without a timestamp.
+- Rename any existing `NEXT_PUBLIC_COOKIE_STORAGE_KEY` to `NEXT_PUBLIC_GTM_COOKIE`. Keep the same value to reuse the storage key. To preserve the former site default, set `NEXT_PUBLIC_GTM_COOKIE=myflorist:analytics-consent`. A blank value lets ReactEdge choose its storage key. Version 1.3.2 asks again for older choices saved without a timestamp.
 - Set `NEXT_PUBLIC_PRIVACY_POLICY_URL` to a root-relative path or HTTPS URL. Use `"/privacy#cookies"` for this site and keep the quotes to preserve the fragment. Leave it blank to omit the banner link.
 - Rebuild after changing public settings.
+
+## Contact form traces
+
+The demo pins [ContactUs 5efe970](https://github.com/reactedge/widget-contactus/commit/5efe9702bf4988137ee80424e1a4dba19a59d454) because the published 1.0.0 predates journey tracking. The archive in `nextjs-frontend/vendor` was produced with ReactEdge's `npm run build:package` followed by `npm pack` in `dist/npm`. Its internal version is still 1.0.0.
+
+Set `CONTACT_JOURNEY_URL` in the frontend environment to the Python Contact API's public `/events/contact` URL with the same service prefix as `/send/message`. Leave it blank to disable journey tracking. Restart the frontend after changing these URLs. Configure the API consumer with the exact browser origin, hostname and florist categories. Only a visible form with analytics consent starts a journey. Withdrawal reloads the page to stop tracking and may clear a draft.
+
+The Python service exports OpenTelemetry spans. For production, point its `OTEL_ENDPOINT` at the OTLP/gRPC collector forwarding to Grafana and keep credentials there. In Grafana, filter by service `reactedge-contact` and `journey.event`, then count distinct `correlation.id` values by `contact.journey.origin`. Each request has its own trace. Email acceptance means the provider accepted the request.
+
+### Repeat the local Jaeger check
+
+Run these commands from `nextjs-frontend` in separate terminals. Use Jaeger with OTLP/gRPC on port 4317 and its query API on 16686. The fixture uses the [Python API](https://github.com/reactedge/py-api-contact) dev dependencies and test providers (tested at 1568f55). Adjust the checkout path as needed. It uses temporary storage and sends no email.
+
+```sh
+API="$HOME/py-api-contact"
+PYTHONPATH="$API/src:$API/tests" "$API/.venv/bin/python" -B test/contact_api_demo.py
+```
+
+```sh
+NEXT_PUBLIC_CLOUDFLARE_KEY=local-mock pnpm build
+CONTACT_MESSAGE_SERVICE_URL=http://127.0.0.1:8002/send/message \
+CONTACT_JOURNEY_URL=http://127.0.0.1:8002/events/contact \
+pnpm start -H 127.0.0.1 -p 3088
+```
+
+```sh
+TEST_CONTACT_API=1 node test/contact-journey.mjs
+```
+
+The test mocks browser Turnstile and GTM. It checks rejection and withdrawal, then queries Jaeger for `form-visited`, `form-started`, `form-submitted`, `api-received` and `email-accepted` with the same correlation ID. Restart the fixture before repeating to clear duplicate protection. Omit `TEST_CONTACT_API=1` for a browser-only test with both API endpoints mocked. Rebuild with the normal site key after testing.
 
 ## Search and sharing
 
