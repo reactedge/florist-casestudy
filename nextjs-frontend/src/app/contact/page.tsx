@@ -23,7 +23,8 @@ export default async function Contact({ searchParams }: PageProps<"/contact">) {
         <p>Tell us about the flowers you have in mind. For delivery, include your preferred date, budget and postcode.</p>
         <p>We’ll reply by email to confirm availability and pricing. Your enquiry doesn’t commit you to an order.</p>
       </div>
-      <ContactUs key={selection?.name} bouquet={selection?.name} endpoint={process.env.CONTACT_MESSAGE_SERVICE_URL} />
+      <ContactUs key={selection?.name} bouquet={selection?.name} endpoint={process.env.CONTACT_MESSAGE_SERVICE_URL}
+        journeyUrl={process.env.CONTACT_JOURNEY_URL?.trim()} />
     </HeroCard>
   );
 }

@@ -182,11 +182,11 @@ importers:
         specifier: 1.0.0
         version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/contactus':
-        specifier: 1.0.0
-        version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:vendor/contactus-5efe970.tgz
+        version: file:vendor/contactus-5efe970.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/cookie-consent':
-        specifier: 1.3.1
-        version: 1.3.1(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: 1.3.2
+        version: 1.3.2(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@reactedge/megamenu':
         specifier: 2.0.0
         version: 2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -736,14 +736,15 @@ packages:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/contactus@1.0.0':
-    resolution: {integrity: sha512-lyONjfxlXVKtH3DiaHdtE4GNV3dhSxtrPHz2ge6xqzF+e4EDlyzlmpJUvm8o/kL3dVYBf7H4vWVqESEYa/5I1g==}
+  '@reactedge/contactus@file:vendor/contactus-5efe970.tgz':
+    resolution: {integrity: sha512-ct7jY+hZMHmqOrHehLMhLmuzj1eCnPt8LQPPJ+d3JVV9uBhp76DB89LzTX/GkdRSqKo69h4Fw7etkOwnqK3ahw==, tarball: file:vendor/contactus-5efe970.tgz}
+    version: 1.0.0
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/cookie-consent@1.3.1':
-    resolution: {integrity: sha512-KZO1+IyVmPGsgCnHkDqOQvy2+cI0PyUz0IQyW0wMmzR0DgTwI4+6X9+HIOYf85R2+3PiA2eJmQibkhUHCyhV8A==}
+  '@reactedge/cookie-consent@1.3.2':
+    resolution: {integrity: sha512-zi1H94/avamRpm3Q3iFjhR6K9/c41pvCPyo9Tie4BZxLR3hNltiJvrBqUGBBiX7olxiSkjkVRxIw3D0xmhwPVQ==}
     peerDependencies:
       '@next/third-parties': ^16.4.6
       react: ^19.0.0
@@ -2717,12 +2718,12 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/contactus@1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/contactus@file:vendor/contactus-5efe970.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/cookie-consent@1.3.1(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@reactedge/cookie-consent@1.3.2(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@next/third-parties': 16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       react: 19.3.1
