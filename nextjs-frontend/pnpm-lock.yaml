@@ -173,29 +173,29 @@ importers:
         specifier: ^5.3.2
         version: 5.3.2
       '@reactedge/banner':
-        specifier: file:vendor/banner-d56b162.tgz
-        version: file:vendor/banner-d56b162.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 2.0.1
+        version: 2.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/categoryfaq':
-        specifier: file:vendor/categoryfaq-63c0ac2.tgz
-        version: file:vendor/categoryfaq-63c0ac2.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.0.1
+        version: 1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/cmsblock':
-        specifier: file:vendor/cmsblock-9907165.tgz
-        version: file:vendor/cmsblock-9907165.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.0.1
+        version: 1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/contactus':
-        specifier: file:vendor/contactus-e5a8228.tgz
-        version: file:vendor/contactus-e5a8228.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.1.1
+        version: 1.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/cookie-consent':
         specifier: 1.3.2
         version: 1.3.2(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@reactedge/megamenu':
-        specifier: file:vendor/megamenu-ed1c938.tgz
-        version: file:vendor/megamenu-ed1c938.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 2.0.1
+        version: 2.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/regionmap':
-        specifier: file:vendor/regionmap-c3e66c8.tgz
-        version: file:vendor/regionmap-c3e66c8.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.0.1
+        version: 1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/usp':
-        specifier: file:vendor/usp-06fb065.tgz
-        version: file:vendor/usp-06fb065.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 3.0.3
+        version: 3.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.94.0
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
@@ -718,30 +718,26 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@reactedge/banner@file:vendor/banner-d56b162.tgz':
-    resolution: {integrity: sha512-5E/dxUW0rQkHFBlY6miXBCWzQ5cgA+eInnypSigfZJ2L+/f8TlXhzP4p0MgAEJ0acCkY93Ta1lvTZfg5iL2ftg==, tarball: file:vendor/banner-d56b162.tgz}
-    version: 2.0.0
+  '@reactedge/banner@2.0.1':
+    resolution: {integrity: sha512-4de1T/KhFrxAHU8s4SNw41aODHfIkK37Z1PWZsCOLhZNbXrrtDkteK3l0xJOs7RNmPg9J5AT+dKmRGPPHfg09A==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/categoryfaq@file:vendor/categoryfaq-63c0ac2.tgz':
-    resolution: {integrity: sha512-xRb2IBdJtKatBgfNLvTPNAoBiVqAM4WMR9xIDBlji3Vw961x7hgspwOWMxJLNNXphrqgeIRI5N2BsQMc7VUIMw==, tarball: file:vendor/categoryfaq-63c0ac2.tgz}
-    version: 1.0.0
+  '@reactedge/categoryfaq@1.0.1':
+    resolution: {integrity: sha512-DZ2FtUlI4mjTCBVruAg5i1EgtB8Dp9x51i5uLRV5lusqz85mknD9CTTO6LobJ/yTW3yhwiAe2T7Jq2y7JgTgrQ==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/cmsblock@file:vendor/cmsblock-9907165.tgz':
-    resolution: {integrity: sha512-MKBn07otS3fpxA2efR1vqbVySrO8txuZ1FmW3220TURwDTuJkqQgskteoJyux8XJqbfHCGcAn/vQrqNt17qASQ==, tarball: file:vendor/cmsblock-9907165.tgz}
-    version: 1.0.0
+  '@reactedge/cmsblock@1.0.1':
+    resolution: {integrity: sha512-tBaWPzydbU7ZgOY7U+Tgc6rtcfr6fsNHHGkiBtXXAm6Ssll2n4M71CyEnKd8dTocGCnIMNOTx5TsJM9niiJkeA==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/contactus@file:vendor/contactus-e5a8228.tgz':
-    resolution: {integrity: sha512-kSObwhi6pQag9h9dBMsDYhF00bp68r9fbyUSPTkm/HrJg1jpIzO2bb9AQvekjhMVj+1yEsBPvBrnfUwvUQURvg==, tarball: file:vendor/contactus-e5a8228.tgz}
-    version: 1.1.0
+  '@reactedge/contactus@1.1.1':
+    resolution: {integrity: sha512-YA6QQzjGaCwxwHXs3xSnMSUrkZsC9mKbEke5ahg8t6YhUOaVzVEWpFe/JZRyn7MquaTqEbi9n1PFtQwHsbaPzg==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -752,23 +748,20 @@ packages:
       '@next/third-parties': ^16.4.6
       react: ^19.0.0
 
-  '@reactedge/megamenu@file:vendor/megamenu-ed1c938.tgz':
-    resolution: {integrity: sha512-E3Vy1ACsW28O7spASGrpKxR5ATLOjSum0p9Mq1zUrsRQoSYulUDYGypUwSYN24+HtKML2jJcAk7n56L/8EQLFQ==, tarball: file:vendor/megamenu-ed1c938.tgz}
-    version: 2.0.0
+  '@reactedge/megamenu@2.0.1':
+    resolution: {integrity: sha512-2PL1OG/dT0QyUGZMcTk1EHHfvv54wzt9pD0nNGC3hHmas68vqgomeQ8Kmf7hmB2mdHXiAastpPCk99pPjoRqmQ==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/regionmap@file:vendor/regionmap-c3e66c8.tgz':
-    resolution: {integrity: sha512-KwqpLVe0Fayly5c881cJquhsJDRZ5Ulw4DKgDmCV1tDuRBs4FcAerNm0MSOZtM0OaDnnusjdpp1enpZr/JuRVA==, tarball: file:vendor/regionmap-c3e66c8.tgz}
-    version: 1.0.0
+  '@reactedge/regionmap@1.0.1':
+    resolution: {integrity: sha512-zWmTOmGYTKDiYvci1j8aAttcke9UEWWlCfoTK1ZlvEnlEQlb2WHi1BE1vu/oa/D7aD3nswoLct50GlKyzD8F8A==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/usp@file:vendor/usp-06fb065.tgz':
-    resolution: {integrity: sha512-a6tI9rpyyoTnjtXroM7hj34QakECYu+3Z1ta6H9tv2KoeZawbM+H695tjZr50AxOZ9bYsk4hO597eYFuhoXaHg==, tarball: file:vendor/usp-06fb065.tgz}
-    version: 3.0.2
+  '@reactedge/usp@3.0.3':
+    resolution: {integrity: sha512-t8BLXWGhH9eNAzNHJyz37uCT0oSYu1lE7ZEN1PTzAp5JPcHh48FcjS6HYHKvvnF5OEYJcPF5Ofyi8UfgPhMMNg==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -2709,22 +2702,22 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@reactedge/banner@file:vendor/banner-d56b162.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/banner@2.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/categoryfaq@file:vendor/categoryfaq-63c0ac2.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/categoryfaq@1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/cmsblock@file:vendor/cmsblock-9907165.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/cmsblock@1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/contactus@file:vendor/contactus-e5a8228.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/contactus@1.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -2734,17 +2727,17 @@ snapshots:
       '@next/third-parties': 16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       react: 19.3.1
 
-  '@reactedge/megamenu@file:vendor/megamenu-ed1c938.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/megamenu@2.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/regionmap@file:vendor/regionmap-c3e66c8.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/regionmap@1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/usp@file:vendor/usp-06fb065.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/usp@3.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
