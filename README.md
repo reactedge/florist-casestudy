@@ -35,7 +35,7 @@ Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after cons
 
 ## Contact form traces
 
-The demo pins [ContactUs 5efe970](https://github.com/reactedge/widget-contactus/commit/5efe9702bf4988137ee80424e1a4dba19a59d454) because the published 1.0.0 predates journey tracking. The archive in `nextjs-frontend/vendor` was produced with ReactEdge's `npm run build:package` followed by `npm pack` in `dist/npm`. Its internal version is still 1.0.0.
+All ReactEdge widgets are pinned to published npm releases. ContactUs 1.1.1 supports consent-based journey tracking.
 
 Set `CONTACT_JOURNEY_URL` in the frontend environment to the Python Contact API's public `/events/contact` URL with the same service prefix as `/send/message`. Leave it blank to disable journey tracking. Restart the frontend after changing these URLs. Configure the API consumer with the exact browser origin, hostname and florist categories. Only a visible form with analytics consent starts a journey. Withdrawal reloads the page to stop tracking and may clear a draft.
 
