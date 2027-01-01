@@ -10,7 +10,7 @@
       ],
       "initialContent": {
         "name": "Poppy & Fern",
-        "description": "A fictional Bristol florist showcasing ReactEdge widgets in Next.js.",
+        "description": "Poppy & Fern is a Bristol florist demo site built with reusable ReactEdge GO components.",
         "inLanguage": "en-GB"
       }
     }

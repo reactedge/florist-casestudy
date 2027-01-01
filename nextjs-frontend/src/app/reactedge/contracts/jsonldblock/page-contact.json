@@ -22,8 +22,8 @@
         }
       ],
       "initialContent": {
-        "title": "ReactEdge ContactUs Demo – Cloudflare Turnstile",
-        "description": "Try the ReactEdge ContactUs widget on Poppy & Fern’s fictional florist site. See how Cloudflare Turnstile helps filter out automated enquiries.",
+        "title": "Contact the Florist – Enquiry Form Demo",
+        "description": "Try the contact form on Poppy & Fern’s florist demo site. Choose a bouquet, add a delivery date and postcode, or ask about flowers for a special occasion.",
         "image": "/5409710.webp"
       }
     }

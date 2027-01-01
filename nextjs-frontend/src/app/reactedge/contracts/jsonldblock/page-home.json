@@ -22,8 +22,8 @@
         }
       ],
       "initialContent": {
-        "title": "ReactEdge Widgets in Next.js – Florist Case Study",
-        "description": "Separate JSON contracts let Poppy & Fern update each CMSBlock, Banner and MegaMenu independently. The interactive RegionMap loads only when visitors flip the 24-hour delivery schedule.",
+        "title": "Florist Demo Built with ReactEdge GO",
+        "description": "Explore Poppy & Fern’s florist demo. ReactEdge GO helps search engines and AI agents understand the site and makes each section easy to edit independently.",
         "image": ""
       }
     }
