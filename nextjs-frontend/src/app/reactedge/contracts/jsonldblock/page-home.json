@@ -1,0 +1,37 @@
+{
+  "data": {
+    "title": "Homepage metadata",
+    "structured": {
+      "blockId": "page-home",
+      "templateId": "webpage",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Page title",
+          "type": "text"
+        },
+        {
+          "key": "description",
+          "label": "Meta description",
+          "type": "textarea"
+        },
+        {
+          "key": "image",
+          "label": "Social sharing image URL",
+          "type": "text"
+        }
+      ],
+      "initialContent": {
+        "title": "Florist Demo Built with ReactEdge GO",
+        "description": "Explore Poppy & Fern’s florist demo. ReactEdge GO helps search engines and AI agents understand the site and makes each section easy to edit independently.",
+        "image": ""
+      }
+    }
+  },
+  "settings": {
+    "colour": "#1f2937"
+  },
+  "integration": {
+    "requires": ["cmsblockApi"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "data": {
+    "title": "Contact page metadata",
+    "structured": {
+      "blockId": "page-contact",
+      "templateId": "webpage",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Page title",
+          "type": "text"
+        },
+        {
+          "key": "description",
+          "label": "Meta description",
+          "type": "textarea"
+        },
+        {
+          "key": "image",
+          "label": "Social sharing image URL",
+          "type": "text"
+        }
+      ],
+      "initialContent": {
+        "title": "Contact the Florist – Enquiry Form Demo",
+        "description": "Try the contact form on Poppy & Fern’s florist demo site. Choose a bouquet, add a delivery date and postcode, or ask about flowers for a special occasion.",
+        "image": "/5409710.webp"
+      }
+    }
+  },
+  "settings": {
+    "colour": "#1f2937"
+  },
+  "integration": {
+    "requires": ["cmsblockApi"]
+  }
+}

@@ -1,3 +1,5 @@
+import { JsonLdBlock } from "@/app/reactedge/widgets/JsonLdBlock";
+import contract from "@/app/reactedge/contracts/jsonldblock/page-privacy.json";
 import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { HeroCard } from "@/components/Cards";
@@ -5,13 +7,13 @@ import "@/styles/privacy.css";
 
 export const metadata = pageMetadata({
   path: "/privacy",
-  title: "Privacy Notice",
-  description: "Learn how Poppy & Fern handles your flower enquiries, who processes your details and how to ask us to correct or delete your information.",
+  ...contract.data.structured.initialContent,
 });
 
 export default function Privacy() {
   return (
     <article className="privacy">
+      <JsonLdBlock contract={contract} />
       <HeroCard><h1>Privacy <em>notice</em></h1></HeroCard>
       <div>
         <p>Poppy &amp; Fern is an independent florist in Bishopston, Bristol. We look after the information you send through this site.</p>
