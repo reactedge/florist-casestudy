@@ -1,3 +1,5 @@
+import { JsonLdBlock, WebsiteIdentity } from "@/app/reactedge/widgets/JsonLdBlock";
+import contract from "@/app/reactedge/contracts/jsonldblock/page-home.json";
 import { pageMetadata } from "@/lib/page-metadata";
 import Banner from "./reactedge/widgets/Banner";
 import Story from "./Home/Story";
@@ -7,15 +9,14 @@ import "@/styles/reactedge/faq.css";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "ReactEdge Widgets in Next.js – Florist Case Study",
-  description:
-    "Separate JSON contracts let Poppy & Fern update each CMSBlock, Banner and MegaMenu independently. " +
-    "The interactive RegionMap loads only when visitors flip the 24-hour delivery schedule.",
+  ...contract.data.structured.initialContent,
 });
 
 export default function Home() {
   return (
     <>
+      <WebsiteIdentity />
+      <JsonLdBlock contract={contract} />
       <Banner />
       <Story />
       <Information />

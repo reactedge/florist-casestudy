@@ -1,3 +1,5 @@
+import { JsonLdBlock } from "@/app/reactedge/widgets/JsonLdBlock";
+import contract from "@/app/reactedge/contracts/jsonldblock/page-contact.json";
 import { pageMetadata } from "@/lib/page-metadata";
 import { Mail } from "lucide-react";
 import { HeroCard } from "@/components/Cards";
@@ -7,9 +9,8 @@ import "@/styles/contact.css";
 
 export const metadata = pageMetadata({
   path: "/contact",
-  title: "ReactEdge ContactUs Demo – Cloudflare Turnstile",
-  description: "Try the ReactEdge ContactUs widget on Poppy & Fern’s fictional florist site. See how Cloudflare Turnstile helps filter out automated enquiries.",
-  image: { url: "/5409710.webp", alt: "Florist arranging fresh flowers at a wooden workbench" },
+  ...contract.data.structured.initialContent,
+  imageAlt: "Florist arranging fresh flowers at a wooden workbench",
 });
 
 export default async function Contact({ searchParams }: PageProps<"/contact">) {
@@ -17,6 +18,7 @@ export default async function Contact({ searchParams }: PageProps<"/contact">) {
   const selection = offers.find((offer) => offer.name === bouquet);
   return (
     <HeroCard className="contact-page">
+      <JsonLdBlock contract={contract} />
       <div>
         <p className="label"><Mail /> Contact</p>
         <h1>Get in <em>touch</em><span className="sr"> with our Bristol flower studio</span></h1>

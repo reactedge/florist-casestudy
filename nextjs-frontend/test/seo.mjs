@@ -26,6 +26,23 @@ try {
     assert.equal(await og("locale"), "en_GB");
     assert.equal(await og("site_name"), "Poppy & Fern");
     assert.equal(await og("type"), "website");
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const blocks = scripts.map(value => JSON.parse(value));
+    assert.equal(blocks.length, path ? 1 : 2);
+    const webPage = blocks.find(block => block["@type"] === "WebPage");
+    assert.equal(webPage["@context"], "https://schema.org");
+    assert.equal(webPage.name + " | Poppy & Fern", title);
+    assert.equal(webPage.description, description);
+    if (path.startsWith("/contact")) {
+      assert.equal(new URL(webPage.image, origin).href, await og("image"));
+    }
+    if (!path) {
+      const website = blocks.find(block => block["@type"] === "WebSite");
+      assert.equal(website.url, origin + "/");
+      assert.equal(website["@id"], origin + "/#website");
+      assert.equal(website.name, await og("site_name"));
+      assert.equal(website.inLanguage, "en-GB");
+    }
     const image = new URL(await og("image"));
     assert.equal(image.origin, origin);
     assert.ok(await og("image:alt"));
@@ -40,7 +57,7 @@ try {
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), match => match[1]);
   assert.deepEqual(urls.sort(), paths.map(path => origin + path).sort());
-  console.log("Verified page metadata, bouquet canonical URL, social images, robots and sitemap.");
+  console.log("Verified JSON-LD, page metadata, bouquet canonical URL, social images, robots and sitemap.");
 } finally {
   await browser.close();
 }
