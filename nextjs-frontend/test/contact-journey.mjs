@@ -11,7 +11,7 @@ async function checkJaeger(correlationId) {
   const query = new URL("http://127.0.0.1:16686/api/traces");
   query.searchParams.set("service", "reactedge-contact");
   query.searchParams.set("tags", JSON.stringify({ "correlation.id": correlationId }));
-  const expected = ["form-visited", "form-started", "form-submitted", "api-received", "email-accepted"];
+  const expected = ["feature-seen", "feature-complete", "api-received", "email-accepted"];
   // The Python API batches exports and each request starts its own trace.
   for (let attempt = 0; attempt < 15; attempt++) {
     await delay(1000);
@@ -38,6 +38,8 @@ try {
   await page.route("https://www.googletagmanager.com/**", route => route.fulfill({ body: "" }));
   const events = [];
   const submissions = [];
+  const analytics = () => page.evaluate(() =>
+    (window.dataLayer ?? []).filter(entry => entry.event === "form_start" || entry.event === "form_submit"));
   await page.route("**/*", route => {
     const request = route.request();
     if (request.method() !== "POST") return route.fallback();
@@ -55,6 +57,7 @@ try {
   await page.getByLabel("Your name").fill("Test Florist");
   await button("Cookie settings").click();
   assert.deepEqual(events, []);
+  assert.deepEqual(await analytics(), []);
   const visited = page.waitForResponse(journey);
   await button("Accept analytics").click();
   assert.equal((await visited).status(), 204);
@@ -63,10 +66,14 @@ try {
   await button("Send").click();
   await page.getByText("Thank you").waitFor();
   await page.waitForLoadState("networkidle");
+  assert.deepEqual(await analytics(), [
+    { event: "form_start", form_id: "contactus" },
+    { event: "form_submit", form_id: "contactus" },
+  ]);
   const correlationId = submissions[0].searchParams.get("correlationId");
   assert.ok(correlationId && submissions[0].searchParams.get("submissionId"));
   assert.deepEqual(events.toSorted((a, b) => a.sequence - b.sequence),
-    ["form-visited", "form-started", "form-submitted"].map((event, index) => ({ event, correlationId, sequence: index + 1 })));
+    ["feature-seen", "feature-complete"].map((event, index) => ({ event, correlationId, sequence: index + 1 })));
   console.log("Contact journey", correlationId);
 
   await button("Cookie settings").click();
@@ -76,8 +83,43 @@ try {
   await button("Send").click();
   await page.getByText("Thank you").waitFor();
   assert.equal(submissions[1].href, enquiry);
-  assert.equal(events.length, 3);
+  assert.equal(events.length, 2);
+  assert.deepEqual(await analytics(), []);
   if (localApi) await checkJaeger(correlationId);
+
+  // Simulate an outage and retries without sending any more requests to the API.
+  await button("Cookie settings").click();
+  await button("Accept analytics").click();
+  await page.reload({ waitUntil: "networkidle" });
+  const retryJourney = events.at(-1);
+  assert.equal(retryJourney.event, "feature-seen");
+  assert.equal(retryJourney.sequence, 1);
+  assert.notEqual(retryJourney.correlationId, correlationId);
+  assert.deepEqual(await analytics(), []);
+  await page.getByLabel("Your name").fill("Retry test");
+  await page.getByLabel("Email address").fill("retry@example.org");
+  const attempts = [];
+  await page.route(enquiry + "**", route => {
+    attempts.push(new URL(route.request().url()));
+    return route.fulfill({ status: attempts.length < 3 ? 503 : 204 });
+  });
+  for (const outcome of ["feature-failed", "feature-failed", "feature-complete"]) {
+    if (outcome === "feature-complete") await page.getByLabel("How can we help?").fill("Updated flowers");
+    const reported = page.waitForResponse(journey);
+    await button("Send").click();
+    await reported;
+    assert.deepEqual(events.at(-1), {
+      event: outcome, correlationId: retryJourney.correlationId, sequence: attempts.length + 1,
+    });
+  }
+  await page.getByText("Thank you").waitFor();
+  assert.equal(attempts.length, 3);
+  for (const url of attempts) assert.equal(url.searchParams.get("correlationId"), retryJourney.correlationId);
+  const ids = attempts.map(url => url.searchParams.get("submissionId"));
+  assert.ok(ids.every(Boolean));
+  assert.equal(ids[0], ids[1]);
+  assert.notEqual(ids[1], ids[2]);
+  assert.deepEqual((await analytics()).map(entry => entry.event), ["form_start", "form_submit", "form_submit", "form_submit"]);
 } finally {
   await browser.close();
 }

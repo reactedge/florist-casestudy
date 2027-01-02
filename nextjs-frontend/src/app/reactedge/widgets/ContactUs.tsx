@@ -23,7 +23,7 @@ export default function ContactUs({ bouquet, endpoint, journeyUrl }: ContactProp
     if (!journeyUrl || !allowed || !mount || !window.IntersectionObserver) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || document.hidden) return;
-      mount.host.dispatchEvent(new Event("form-seen"));
+      mount.host.dispatchEvent(new Event("feature-seen"));
       observer.disconnect();
     });
     function observeVisibleTab() {

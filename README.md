@@ -35,7 +35,9 @@ Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after cons
 
 ## Contact form traces
 
-All ReactEdge widgets are pinned to published npm releases. ContactUs 1.1.1 supports consent-based journey tracking.
+ContactUs is pinned to a local test package in `nextjs-frontend/vendor` built from `widget-contactus` commit `a84892d`. The version `1.1.2-rc.a84892d` is local to this validation build. Switch to the corresponding published release before rollout.
+
+The Contact API must accept `feature-seen`, `feature-complete` and `feature-failed` before deploying this widget. Update dashboards that use the old form events. With journey tracking enabled and consent granted, the widget also pushes `form_start` and `form_submit` with `form_id: "contactus"` to the browser data layer. Check GTM forwarding and avoid duplicate automatic form tracking.
 
 Set `CONTACT_JOURNEY_URL` in the frontend environment to the Python Contact API's public `/events/contact` URL with the same service prefix as `/send/message`. Leave it blank to disable journey tracking. Restart the frontend after changing these URLs. Configure the API consumer with the exact browser origin, hostname and florist categories. Only a visible form with analytics consent starts a journey. Withdrawal reloads the page to stop tracking and may clear a draft.
 
@@ -43,7 +45,7 @@ The Python service exports OpenTelemetry spans. For production, point its `OTEL_
 
 ### Repeat the local Jaeger check
 
-Run these commands from `nextjs-frontend` in separate terminals. Use Jaeger with OTLP/gRPC on port 4317 and its query API on 16686. The fixture uses the [Python API](https://github.com/reactedge/py-api-contact) dev dependencies and test providers (tested at 1568f55). Adjust the checkout path as needed. It uses temporary storage and sends no email.
+Run these commands from `nextjs-frontend` in separate terminals. Use Jaeger with OTLP/gRPC on port 4317 and its query API on 16686. The fixture uses the [Python API](https://github.com/reactedge/py-api-contact) dev dependencies and test providers (tested at 06da098). Adjust the checkout path as needed. It uses temporary storage and sends no email.
 
 ```sh
 API="$HOME/py-api-contact"
@@ -61,7 +63,7 @@ pnpm start -H 127.0.0.1 -p 3088
 TEST_CONTACT_API=1 node test/contact-journey.mjs
 ```
 
-The test mocks browser Turnstile and GTM. It checks rejection and withdrawal, then queries Jaeger for `form-visited`, `form-started`, `form-submitted`, `api-received` and `email-accepted` with the same correlation ID. Restart the fixture before repeating to clear duplicate protection. Omit `TEST_CONTACT_API=1` for a browser-only test with both API endpoints mocked. Rebuild with the normal site key after testing.
+The test mocks browser Turnstile and GTM. It checks consent, withdrawal and data layer payloads, then queries Jaeger for `feature-seen`, `api-received`, `email-accepted` and `feature-complete` with the same correlation ID. Mocked retries check `feature-failed` and submission ID reuse. Restart the fixture before repeating to clear duplicate protection. Omit `TEST_CONTACT_API=1` for a browser-only test with both API endpoints mocked. Rebuild with the normal site key after testing.
 
 ## Search and sharing
 
