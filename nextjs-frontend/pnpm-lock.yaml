@@ -182,8 +182,8 @@ importers:
         specifier: 1.0.1
         version: 1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/contactus':
-        specifier: file:vendor/reactedge-contactus-1.1.2-rc.a84892d.tgz
-        version: file:vendor/reactedge-contactus-1.1.2-rc.a84892d.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.1.3
+        version: 1.1.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reactedge/cookie-consent':
         specifier: 1.3.2
         version: 1.3.2(@next/third-parties@16.5.2(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -739,9 +739,8 @@ packages:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/contactus@file:vendor/reactedge-contactus-1.1.2-rc.a84892d.tgz':
-    resolution: {integrity: sha512-g9e1bkt5l01ahcHmUhvAzA3y2XLGGD06S1/8MDLRZ2fGlenttDZseepneRFek0m4MOaPqd1qp4xZaQ/NOFcNSQ==, tarball: file:vendor/reactedge-contactus-1.1.2-rc.a84892d.tgz}
-    version: 1.1.2-rc.a84892d
+  '@reactedge/contactus@1.1.3':
+    resolution: {integrity: sha512-+M+TnfrPlx3xXKyKhvSnC/n13feIKD7/F0STyogw5R+ItE86Q+JK3jzHGgnrv+WlKz1aHbNB7qGv1CzoE1Q61A==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -2727,7 +2726,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@reactedge/contactus@file:vendor/reactedge-contactus-1.1.2-rc.a84892d.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@reactedge/contactus@1.1.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

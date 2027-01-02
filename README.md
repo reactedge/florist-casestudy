@@ -35,7 +35,7 @@ Set `NEXT_PUBLIC_GTM_ID` before building to enable Google Tag Manager after cons
 
 ## Contact form traces
 
-ContactUs is pinned to a local test package in `nextjs-frontend/vendor` built from `widget-contactus` commit `a84892d`. The version `1.1.2-rc.a84892d` is local to this validation build. Switch to the corresponding published release before rollout.
+The florist site uses the published `@reactedge/contactus` 1.1.3 release.
 
 The Contact API must accept `feature-seen`, `feature-complete` and `feature-failed` before deploying this widget. Update dashboards that use the old form events. With journey tracking enabled and consent granted, the widget also pushes `form_start` and `form_submit` with `form_id: "contactus"` to the browser data layer. Check GTM forwarding and avoid duplicate automatic form tracking.
 

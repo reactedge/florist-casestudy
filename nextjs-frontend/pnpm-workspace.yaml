@@ -6,6 +6,7 @@ minimumReleaseAgeExclude:
   - '@reactedge/banner@2.0.1'
   - '@reactedge/categoryfaq@1.0.1'
   - '@reactedge/cmsblock@1.0.1'
+  - '@reactedge/contactus@1.1.3'
   - '@reactedge/megamenu@2.0.1'
   - '@reactedge/regionmap@1.0.1'
   - '@reactedge/usp@3.0.3'
